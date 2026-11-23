@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "reminder",
+  "title": "시간대별 알림 설정 (기기 로컬 알림)",
+  "type": "object",
+  "required": ["slot", "enabled", "time"],
+  "properties": {
+    "slot": { "enum": ["wake", "breakfast", "lunch", "dinner", "bedtime"] },
+    "enabled": { "type": "boolean" },
+    "time": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$" }
+  },
+  "additionalProperties": false
+}
