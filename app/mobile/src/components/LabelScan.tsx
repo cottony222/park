@@ -1,6 +1,7 @@
 // 라벨 글자로 성분표 채우기. 카메라 글자 읽기는 휴대폰 기본 기능(아이폰 '텍스트 스캔', 안드로이드 구글 렌즈)을 쓰고,
 // 받은 글자는 기기 안에서만 성분표로 바꾼다. Expo Go에서도 돌아가도록 새 네이티브 모듈은 쓰지 않는다.
 import { useState } from 'react';
+import * as Clipboard from 'expo-clipboard';
 import { StyleSheet, TextInput, View } from 'react-native';
 import { Button, Note } from './ui.tsx';
 import { colors, nutrients } from '../lib/config.ts';
@@ -14,12 +15,20 @@ export function LabelScan({ onParsed }: { onParsed: (r: ParsedLabel) => void }) 
 
   if (!open) return <Button kind="ghost" label={t('ui.scan.open')} onPress={() => { setOpen(true); setMsg(''); }} />;
 
-  const apply = () => {
-    const r = parseLabelText(text, nutrients);
+  const apply = (src: string = text) => {
+    const r = parseLabelText(src, nutrients);
     if (!r.ingredients.length) { setMsg(t('ui.scan.none')); return; }
     onParsed(r);
     setText('');
     setOpen(false);
+  };
+
+  // 사진 앱에서 복사한 글자를 바로 읽어 성분표로 바꾼다 (휴대폰 안에서만).
+  const paste = async () => {
+    const copied = await Clipboard.getStringAsync().catch(() => '');
+    if (!copied.trim()) { setMsg(t('ui.scan.emptyClipboard')); return; }
+    setText(copied);
+    apply(copied);
   };
 
   return (
@@ -37,7 +46,8 @@ export function LabelScan({ onParsed }: { onParsed: (r: ParsedLabel) => void }) 
         accessibilityLabel={t('ui.scan.placeholder')}
       />
       {!!msg && <Note>{msg}</Note>}
-      <Button label={t('ui.scan.apply')} onPress={apply} disabled={!text.trim()} />
+      <Button label={t('ui.scan.paste')} onPress={paste} />
+      <Button kind="ghost" label={t('ui.scan.apply')} onPress={() => apply()} disabled={!text.trim()} />
       <Button kind="ghost" label={t('ui.scan.close')} onPress={() => setOpen(false)} />
     </View>
   );
