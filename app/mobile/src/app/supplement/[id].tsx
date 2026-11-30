@@ -7,7 +7,8 @@ import { useStore } from '../../lib/store.tsx';
 import { t } from '../../lib/copy.ts';
 import { colors, slots, searchNames } from '../../lib/config.ts';
 import { suggest, type NameItem } from '../../lib/search.ts';
-import type { SlotId } from '../../lib/types.ts';
+import { IngredientEditor, type IngredientDraft } from '../../components/IngredientEditor.tsx';
+import type { IngredientEntry, SlotId } from '../../lib/types.ts';
 
 const PILL_COUNTS = [1, 2, 3, 4];
 const pillLabel = (n: number) => t('ui.supplement.pill', { n });
@@ -24,6 +25,9 @@ export default function SupplementEdit() {
   const [customAmount, setCustomAmount] = useState(existing && !initialPill ? existing.amountPerTime : '');
   const [picked, setPicked] = useState<SlotId[]>(existing?.slots ?? []);
   const [memo, setMemo] = useState(existing?.memo ?? '');
+  const [ingredients, setIngredients] = useState<IngredientDraft[]>(
+    (existing?.ingredients ?? []).map((e, i) => ({ key: `i${i}`, name: e.name, amount: String(e.amount), unit: e.unit, nutrientId: e.nutrientId })),
+  );
   const [error, setError] = useState('');
   const [info, setInfo] = useState('');
   const [nameFocused, setNameFocused] = useState(false);
@@ -44,6 +48,7 @@ export default function SupplementEdit() {
     setCustomAmount('');
     setPicked([]);
     setMemo('');
+    setIngredients([]);
   };
 
   const save = (more: boolean) => {
@@ -52,10 +57,14 @@ export default function SupplementEdit() {
     if (picked.length === 0) return setError(t('ui.supplement.slotRequired'));
     setError('');
     const amountPerTime = pills === 'custom' ? customAmount.trim() : pillLabel(pills);
+    const ingredientList: IngredientEntry[] = ingredients
+      .map(r => ({ nutrientId: r.nutrientId, name: r.name.trim(), amount: Number(r.amount), unit: r.unit }))
+      .filter(e => e.name && e.amount > 0)
+      .map(e => (e.nutrientId ? e : { name: e.name, amount: e.amount, unit: e.unit }));
     update(
       d => {
         if (existing) {
-          return { ...d, supplements: d.supplements.map(s => (s.id === existing.id ? { ...s, name: trimmed, amountPerTime, slots: picked, memo: memo.trim() || undefined } : s)) };
+          return { ...d, supplements: d.supplements.map(s => (s.id === existing.id ? { ...s, name: trimmed, amountPerTime, slots: picked, memo: memo.trim() || undefined, ingredients: ingredientList } : s)) };
         }
         const sup = {
           id: `s_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`,
@@ -63,6 +72,7 @@ export default function SupplementEdit() {
           amountPerTime,
           slots: picked,
           memo: memo.trim() || undefined,
+          ingredients: ingredientList,
           createdAt: new Date().toISOString(),
         };
         return { ...d, supplements: [...d.supplements, sup] };
@@ -138,6 +148,10 @@ export default function SupplementEdit() {
         </ChipRow>
         <Label>{t('ui.supplement.memo')}</Label>
         <TextInput style={[s.input, { minHeight: 70, textAlignVertical: 'top' }]} value={memo} onChangeText={setMemo} multiline maxLength={200} />
+      </Card>
+      <Card>
+        <Label>{t('ui.ingredients.title')}</Label>
+        <IngredientEditor rows={ingredients} onChange={setIngredients} />
       </Card>
       {!!error && <Note tone="error">{error}</Note>}
       <Button label={t('ui.supplement.save')} onPress={() => save(false)} />

@@ -20,6 +20,8 @@ export default function RootLayout() {
           }}
         >
           <Stack.Screen name="supplement/[id]" options={{ headerShown: true, title: t('ui.supplement.addTitle'), presentation: 'modal' }} />
+          <Stack.Screen name="supplement/info/[id]" options={{ headerShown: true, title: '' }} />
+          <Stack.Screen name="nutrients" options={{ headerShown: true, title: t('ui.nutrients.title') }} />
         </Stack>
       </StoreProvider>
     </SafeAreaProvider>

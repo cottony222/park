@@ -14,12 +14,21 @@ export interface Profile {
   pregnancy: Pregnancy;
 }
 
+/** 성분표 한 줄. 1회 섭취량(한 번에 먹는 양) 기준으로 적는다. */
+export interface IngredientEntry {
+  nutrientId?: string; // 기준표(nutrients.json)에 있는 성분이면 그 id
+  name: string;
+  amount: number;
+  unit: string;
+}
+
 export interface Supplement {
   id: string;
   name: string;
   slots: SlotId[];
   amountPerTime: string;
   memo?: string;
+  ingredients?: IngredientEntry[];
   archived?: boolean;
   createdAt: string;
 }

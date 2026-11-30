@@ -3,8 +3,10 @@ import appConfig from '../../../shared/config/app.json';
 import slotsData from '../../../shared/data/slots.json';
 import profileOptions from '../../../shared/data/profile_options.json';
 import searchData from '../../../shared/data/search_names.json';
+import nutrientData from '../../../shared/data/nutrients.json';
 import type { SlotId } from './types.ts';
 import type { NameItem } from './search.ts';
+import type { Nutrient } from './nutrition.ts';
 
 export const config = appConfig;
 export const colors = appConfig.colors;
@@ -17,3 +19,6 @@ export function slotLabel(id: SlotId): string {
 
 /** 이름 자동완성 후보 (성분 이름 + 해외 제품 목록 초안) */
 export const searchNames = searchData.items as NameItem[];
+
+/** 영양소 기준표 (검증 전 참고값) */
+export const nutrients = nutrientData.nutrients as unknown as Nutrient[];
