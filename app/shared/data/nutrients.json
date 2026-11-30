@@ -873,6 +873,9 @@
     "피쉬오일",
     "eicosapentaenoic acid",
     "docosahexaenoic acid",
+    "EPA 및 DHA의 합",
+    "EPA와 DHA의 합",
+    "EPA+DHA",
     "omega-3 fatty acids"
    ],
    "category": "functional",
@@ -889,7 +892,8 @@
     "유산균",
     "probiotics",
     "probiotic",
-    "probiotic blend"
+    "probiotic blend",
+    "프로바이오틱스 수"
    ],
    "category": "functional",
    "units": {

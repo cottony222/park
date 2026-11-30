@@ -108,5 +108,13 @@
   "ui.info.ingredientsTitle": "들어 있는 성분 (하루 섭취량 기준)",
   "ui.info.noIngredients": "아직 성분표가 없어요. 수정하기에서 입력할 수 있어요.",
   "ui.info.perDay": "하루 {times}번 · 한 번에 {amount}",
+  "ui.scan.open": "📷 라벨 글자로 채우기",
+  "ui.scan.hint": "아이폰은 아래 칸을 누른 뒤 한 번 더 눌러 '텍스트 스캔'을 고르고, 카메라로 제품 뒷면 영양·기능정보를 비춰 주세요. 안드로이드는 구글 렌즈로 글자를 복사해 붙여 넣어 주세요.",
+  "ui.scan.privacy": "읽은 글자는 휴대폰 안에서만 쓰고 어디에도 보내지 않아요.",
+  "ui.scan.placeholder": "여기에 라벨 글자를 넣어 주세요",
+  "ui.scan.apply": "성분표로 바꾸기",
+  "ui.scan.close": "닫기",
+  "ui.scan.done": "라벨에서 성분 {n}개를 채웠어요. 라벨과 숫자가 같은지 꼭 확인해 주세요.",
+  "ui.scan.none": "성분 이름과 양을 찾지 못했어요. 성분 이름과 숫자가 함께 보이게 다시 읽어 주세요.",
   "ui.ingredients.prefilled": "제품 라벨의 성분표({serving} 기준)를 채웠어요. 가지고 계신 제품 라벨과 같은지 확인해 주세요."
 }

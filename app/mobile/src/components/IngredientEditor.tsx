@@ -37,7 +37,7 @@ export function IngredientEditor({ rows, onChange }: { rows: IngredientDraft[]; 
           <View key={row.key} style={s.row}>
             <View style={s.line}>
               <TextInput
-                style={[s.input, { flex: 1 }]}
+                style={[s.input, { flex: 1, minWidth: 0 }]}
                 value={row.name}
                 placeholder={t('ui.ingredients.name')}
                 placeholderTextColor={colors.textSub}

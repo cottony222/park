@@ -8,6 +8,8 @@ import { t } from '../../lib/copy.ts';
 import { colors, slots, searchNames } from '../../lib/config.ts';
 import { suggest, type NameItem } from '../../lib/search.ts';
 import { IngredientEditor, type IngredientDraft } from '../../components/IngredientEditor.tsx';
+import { LabelScan } from '../../components/LabelScan.tsx';
+import type { ParsedLabel } from '../../lib/labelText.ts';
 import type { IngredientEntry, SlotId } from '../../lib/types.ts';
 
 const PILL_COUNTS = [1, 2, 3, 4];
@@ -41,6 +43,17 @@ export default function SupplementEdit() {
   const suggestions = nameFocused ? suggest(name, pool).filter(s => s.name !== name.trim()) : [];
 
   // 제품을 고르면 라벨 성분표로 채운다 (이미 적은 성분표가 있으면 그대로 둔다)
+  const [scanMsg, setScanMsg] = useState('');
+  // 라벨 글자에서 읽은 성분: 비어 있으면 채우고, 이미 있으면 없는 성분만 덧붙인다.
+  const applyScan = (r: ParsedLabel) => {
+    const filled = ingredients.filter(d => d.name.trim() || d.amount.trim());
+    const has = (n: { name: string; nutrientId?: string }) => filled.some(d => (n.nutrientId && d.nutrientId === n.nutrientId) || d.name === n.name);
+    const added = r.ingredients.filter(e => !has(e)).map((e, i) => ({ key: `s${Date.now()}${i}`, name: e.name, amount: String(e.amount), unit: e.unit, nutrientId: e.nutrientId }));
+    setIngredients([...filled, ...added]);
+    if (r.servingCount && PILL_COUNTS.includes(r.servingCount) && filled.length === 0) setPills(r.servingCount);
+    setScanMsg(t('ui.scan.done', { n: added.length }));
+  };
+
   const pickSuggestion = (item: NameItem) => {
     setName(item.name);
     setNameFocused(false);
@@ -162,6 +175,8 @@ export default function SupplementEdit() {
       </Card>
       <Card>
         <Label>{t('ui.ingredients.title')}</Label>
+        <LabelScan onParsed={applyScan} />
+        {!!scanMsg && <Note>{scanMsg}</Note>}
         <IngredientEditor rows={ingredients} onChange={setIngredients} />
       </Card>
       {!!error && <Note tone="error">{error}</Note>}
