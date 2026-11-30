@@ -1,0 +1,624 @@
+{
+ "$comment": "이름 자동완성 후보. kind=ingredient는 성분 이름, kind=product는 해외 직구 제품 목록 초안(출시 전 제품명 확인 필요). 가격·추천·구매 링크는 넣지 않는다. 식약처 건강기능식품 목록은 별도 파일로 추가 예정.",
+ "items": [
+  {
+   "name": "종합비타민",
+   "kind": "ingredient",
+   "aliases": [
+    "멀티비타민",
+    "multivitamin"
+   ]
+  },
+  {
+   "name": "비타민A",
+   "kind": "ingredient",
+   "aliases": [
+    "vitamin a",
+    "레티놀"
+   ]
+  },
+  {
+   "name": "비타민B 컴플렉스",
+   "kind": "ingredient",
+   "aliases": [
+    "비타민B군",
+    "b complex",
+    "b-complex"
+   ]
+  },
+  {
+   "name": "비타민B1",
+   "kind": "ingredient",
+   "aliases": [
+    "티아민",
+    "thiamine"
+   ]
+  },
+  {
+   "name": "비타민B2",
+   "kind": "ingredient",
+   "aliases": [
+    "리보플라빈",
+    "riboflavin"
+   ]
+  },
+  {
+   "name": "비타민B6",
+   "kind": "ingredient",
+   "aliases": [
+    "피리독신",
+    "pyridoxine"
+   ]
+  },
+  {
+   "name": "비타민B12",
+   "kind": "ingredient",
+   "aliases": [
+    "코발라민",
+    "메틸코발라민",
+    "b12",
+    "methylcobalamin"
+   ]
+  },
+  {
+   "name": "비타민C",
+   "kind": "ingredient",
+   "aliases": [
+    "아스코르브산",
+    "vitamin c"
+   ]
+  },
+  {
+   "name": "비타민D",
+   "kind": "ingredient",
+   "aliases": [
+    "비타민D3",
+    "콜레칼시페롤",
+    "vitamin d",
+    "d3"
+   ]
+  },
+  {
+   "name": "비타민E",
+   "kind": "ingredient",
+   "aliases": [
+    "토코페롤",
+    "vitamin e"
+   ]
+  },
+  {
+   "name": "비타민K2",
+   "kind": "ingredient",
+   "aliases": [
+    "메나퀴논",
+    "mk-7",
+    "vitamin k2"
+   ]
+  },
+  {
+   "name": "엽산",
+   "kind": "ingredient",
+   "aliases": [
+    "폴산",
+    "folate",
+    "folic acid",
+    "메틸엽산"
+   ]
+  },
+  {
+   "name": "비오틴",
+   "kind": "ingredient",
+   "aliases": [
+    "biotin",
+    "비타민B7"
+   ]
+  },
+  {
+   "name": "나이아신",
+   "kind": "ingredient",
+   "aliases": [
+    "niacin",
+    "비타민B3"
+   ]
+  },
+  {
+   "name": "칼슘",
+   "kind": "ingredient",
+   "aliases": [
+    "calcium"
+   ]
+  },
+  {
+   "name": "마그네슘",
+   "kind": "ingredient",
+   "aliases": [
+    "magnesium",
+    "마그네슘 글리시네이트"
+   ]
+  },
+  {
+   "name": "아연",
+   "kind": "ingredient",
+   "aliases": [
+    "zinc"
+   ]
+  },
+  {
+   "name": "철분",
+   "kind": "ingredient",
+   "aliases": [
+    "iron",
+    "철"
+   ]
+  },
+  {
+   "name": "셀레늄",
+   "kind": "ingredient",
+   "aliases": [
+    "selenium",
+    "셀렌"
+   ]
+  },
+  {
+   "name": "크롬",
+   "kind": "ingredient",
+   "aliases": [
+    "chromium"
+   ]
+  },
+  {
+   "name": "요오드",
+   "kind": "ingredient",
+   "aliases": [
+    "iodine"
+   ]
+  },
+  {
+   "name": "칼륨",
+   "kind": "ingredient",
+   "aliases": [
+    "potassium"
+   ]
+  },
+  {
+   "name": "오메가3",
+   "kind": "ingredient",
+   "aliases": [
+    "omega-3",
+    "피쉬오일",
+    "fish oil",
+    "EPA",
+    "DHA",
+    "크릴오일"
+   ]
+  },
+  {
+   "name": "유산균",
+   "kind": "ingredient",
+   "aliases": [
+    "프로바이오틱스",
+    "probiotics",
+    "락토바실러스"
+   ]
+  },
+  {
+   "name": "프리바이오틱스",
+   "kind": "ingredient",
+   "aliases": [
+    "prebiotics",
+    "식이섬유"
+   ]
+  },
+  {
+   "name": "밀크씨슬",
+   "kind": "ingredient",
+   "aliases": [
+    "밀크시슬",
+    "실리마린",
+    "silymarin",
+    "milk thistle"
+   ]
+  },
+  {
+   "name": "루테인",
+   "kind": "ingredient",
+   "aliases": [
+    "lutein",
+    "지아잔틴",
+    "마리골드"
+   ]
+  },
+  {
+   "name": "코엔자임Q10",
+   "kind": "ingredient",
+   "aliases": [
+    "CoQ10",
+    "코큐텐",
+    "유비퀴놀",
+    "ubiquinol"
+   ]
+  },
+  {
+   "name": "홍삼",
+   "kind": "ingredient",
+   "aliases": [
+    "진세노사이드",
+    "인삼",
+    "red ginseng"
+   ]
+  },
+  {
+   "name": "글루코사민",
+   "kind": "ingredient",
+   "aliases": [
+    "glucosamine"
+   ]
+  },
+  {
+   "name": "콘드로이친",
+   "kind": "ingredient",
+   "aliases": [
+    "chondroitin"
+   ]
+  },
+  {
+   "name": "MSM",
+   "kind": "ingredient",
+   "aliases": [
+    "식이유황",
+    "methylsulfonylmethane"
+   ]
+  },
+  {
+   "name": "콜라겐",
+   "kind": "ingredient",
+   "aliases": [
+    "collagen",
+    "저분자 콜라겐"
+   ]
+  },
+  {
+   "name": "히알루론산",
+   "kind": "ingredient",
+   "aliases": [
+    "hyaluronic acid"
+   ]
+  },
+  {
+   "name": "L-테아닌",
+   "kind": "ingredient",
+   "aliases": [
+    "테아닌",
+    "theanine"
+   ]
+  },
+  {
+   "name": "멜라토닌",
+   "kind": "ingredient",
+   "aliases": [
+    "melatonin"
+   ]
+  },
+  {
+   "name": "글리신",
+   "kind": "ingredient",
+   "aliases": [
+    "glycine"
+   ]
+  },
+  {
+   "name": "아르기닌",
+   "kind": "ingredient",
+   "aliases": [
+    "arginine",
+    "L-아르기닌"
+   ]
+  },
+  {
+   "name": "BCAA",
+   "kind": "ingredient",
+   "aliases": [
+    "아미노산"
+   ]
+  },
+  {
+   "name": "단백질 보충제",
+   "kind": "ingredient",
+   "aliases": [
+    "프로틴",
+    "protein",
+    "유청단백"
+   ]
+  },
+  {
+   "name": "가르시니아",
+   "kind": "ingredient",
+   "aliases": [
+    "HCA",
+    "garcinia"
+   ]
+  },
+  {
+   "name": "녹차추출물",
+   "kind": "ingredient",
+   "aliases": [
+    "카테킨",
+    "green tea extract",
+    "EGCG"
+   ]
+  },
+  {
+   "name": "키토산",
+   "kind": "ingredient",
+   "aliases": [
+    "chitosan"
+   ]
+  },
+  {
+   "name": "CLA",
+   "kind": "ingredient",
+   "aliases": [
+    "공액리놀레산"
+   ]
+  },
+  {
+   "name": "난소화성 말토덱스트린",
+   "kind": "ingredient",
+   "aliases": [
+    "식이섬유"
+   ]
+  },
+  {
+   "name": "쏘팔메토",
+   "kind": "ingredient",
+   "aliases": [
+    "saw palmetto",
+    "옥타코사놀"
+   ]
+  },
+  {
+   "name": "크랜베리",
+   "kind": "ingredient",
+   "aliases": [
+    "cranberry"
+   ]
+  },
+  {
+   "name": "프로폴리스",
+   "kind": "ingredient",
+   "aliases": [
+    "propolis"
+   ]
+  },
+  {
+   "name": "스피루리나",
+   "kind": "ingredient",
+   "aliases": [
+    "spirulina"
+   ]
+  },
+  {
+   "name": "클로렐라",
+   "kind": "ingredient",
+   "aliases": [
+    "chlorella"
+   ]
+  },
+  {
+   "name": "감마리놀렌산",
+   "kind": "ingredient",
+   "aliases": [
+    "GLA",
+    "달맞이꽃종자유",
+    "보라지오일"
+   ]
+  },
+  {
+   "name": "은행잎추출물",
+   "kind": "ingredient",
+   "aliases": [
+    "징코",
+    "ginkgo"
+   ]
+  },
+  {
+   "name": "NAC",
+   "kind": "ingredient",
+   "aliases": [
+    "N-아세틸시스테인",
+    "n-acetyl cysteine"
+   ]
+  },
+  {
+   "name": "알파리포산",
+   "kind": "ingredient",
+   "aliases": [
+    "ALA",
+    "alpha lipoic acid"
+   ]
+  },
+  {
+   "name": "커큐민",
+   "kind": "ingredient",
+   "aliases": [
+    "강황",
+    "turmeric",
+    "curcumin"
+   ]
+  },
+  {
+   "name": "베르베린",
+   "kind": "ingredient",
+   "aliases": [
+    "berberine"
+   ]
+  },
+  {
+   "name": "이노시톨",
+   "kind": "ingredient",
+   "aliases": [
+    "inositol",
+    "미오이노시톨"
+   ]
+  },
+  {
+   "name": "철분+비타민C",
+   "kind": "ingredient",
+   "aliases": []
+  },
+  {
+   "name": "나우푸드 실리마린 밀크씨슬",
+   "kind": "product",
+   "brand": "NOW Foods",
+   "aliases": [
+    "now silymarin",
+    "나우 밀크씨슬"
+   ]
+  },
+  {
+   "name": "나우푸드 비타민D3",
+   "kind": "product",
+   "brand": "NOW Foods",
+   "aliases": [
+    "now vitamin d3"
+   ]
+  },
+  {
+   "name": "나우푸드 마그네슘 시트레이트",
+   "kind": "product",
+   "brand": "NOW Foods",
+   "aliases": [
+    "now magnesium citrate"
+   ]
+  },
+  {
+   "name": "나우푸드 오메가3",
+   "kind": "product",
+   "brand": "NOW Foods",
+   "aliases": [
+    "now omega-3"
+   ]
+  },
+  {
+   "name": "캘리포니아 골드 뉴트리션 오메가3 프리미엄 피쉬오일",
+   "kind": "product",
+   "brand": "California Gold Nutrition",
+   "aliases": [
+    "cgn omega-3",
+    "cgn 오메가3"
+   ]
+  },
+  {
+   "name": "캘리포니아 골드 뉴트리션 비타민C",
+   "kind": "product",
+   "brand": "California Gold Nutrition",
+   "aliases": [
+    "cgn vitamin c",
+    "cgn 비타민c"
+   ]
+  },
+  {
+   "name": "캘리포니아 골드 뉴트리션 비타민D3",
+   "kind": "product",
+   "brand": "California Gold Nutrition",
+   "aliases": [
+    "cgn vitamin d3"
+   ]
+  },
+  {
+   "name": "닥터스베스트 고흡수 마그네슘",
+   "kind": "product",
+   "brand": "Doctor's Best",
+   "aliases": [
+    "doctors best magnesium",
+    "닥터스 베스트 마그네슘"
+   ]
+  },
+  {
+   "name": "재로우 메틸 B-12",
+   "kind": "product",
+   "brand": "Jarrow Formulas",
+   "aliases": [
+    "jarrow methyl b12",
+    "재로우 b12"
+   ]
+  },
+  {
+   "name": "재로우 도필러스",
+   "kind": "product",
+   "brand": "Jarrow Formulas",
+   "aliases": [
+    "jarrow dophilus",
+    "재로우 유산균"
+   ]
+  },
+  {
+   "name": "솔가 비타민D3",
+   "kind": "product",
+   "brand": "Solgar",
+   "aliases": [
+    "solgar d3"
+   ]
+  },
+  {
+   "name": "노르딕 내추럴스 얼티메이트 오메가",
+   "kind": "product",
+   "brand": "Nordic Naturals",
+   "aliases": [
+    "nordic ultimate omega",
+    "노르딕 오메가"
+   ]
+  },
+  {
+   "name": "쏜 베이직 B 컴플렉스",
+   "kind": "product",
+   "brand": "Thorne",
+   "aliases": [
+    "thorne basic b",
+    "쏜 b컴플렉스"
+   ]
+  },
+  {
+   "name": "라이프 익스텐션 투퍼데이 멀티비타민",
+   "kind": "product",
+   "brand": "Life Extension",
+   "aliases": [
+    "life extension two-per-day",
+    "라익 투퍼데이"
+   ]
+  },
+  {
+   "name": "스포츠 리서치 비타민D3+K2",
+   "kind": "product",
+   "brand": "Sports Research",
+   "aliases": [
+    "sports research d3 k2"
+   ]
+  },
+  {
+   "name": "가든오브라이프 마이카인드 멀티비타민",
+   "kind": "product",
+   "brand": "Garden of Life",
+   "aliases": [
+    "garden of life mykind",
+    "가오라 멀티"
+   ]
+  },
+  {
+   "name": "21세기센트리 비타민C",
+   "kind": "product",
+   "brand": "21st Century",
+   "aliases": [
+    "21st century vitamin c"
+   ]
+  },
+  {
+   "name": "소스내추럴스 L-테아닌",
+   "kind": "product",
+   "brand": "Source Naturals",
+   "aliases": [
+    "source naturals theanine"
+   ]
+  }
+ ]
+}

@@ -1,6 +1,6 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Screen, Title, Card, Button } from '../../components/ui.tsx';
+import { Screen, Title, Card, Button, Fab } from '../../components/ui.tsx';
 import { DewSays } from '../../components/Dew.tsx';
 import { useStore } from '../../lib/store.tsx';
 import { t } from '../../lib/copy.ts';
@@ -12,13 +12,8 @@ export default function Supplements() {
   const router = useRouter();
   const list = activeSupplements(data);
   return (
-    <Screen>
-      <View style={s.head}>
-        <Title>{t('ui.supplements.title')}</Title>
-        <Pressable accessibilityRole="button" onPress={() => router.push('/supplement/new')} style={s.add}>
-          <Text style={s.addText}>{t('ui.supplements.add')}</Text>
-        </Pressable>
-      </View>
+    <Screen floating={<Fab label={t('ui.fab.add')} onPress={() => router.push('/supplement/new')} />}>
+      <Title>{t('ui.supplements.title')}</Title>
       {list.length === 0 && (
         <>
           <DewSays text={t('dew.empty')} />
@@ -42,9 +37,6 @@ export default function Supplements() {
 }
 
 const s = StyleSheet.create({
-  head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  add: { backgroundColor: colors.accentPeach, paddingHorizontal: 14, paddingVertical: 8, borderRadius: 16 },
-  addText: { color: colors.text, fontWeight: '700' },
   name: { fontSize: 16, fontWeight: '700', color: colors.text },
   sub: { fontSize: 13, color: colors.textSub },
   memo: { fontSize: 13, color: colors.text },

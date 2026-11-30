@@ -24,7 +24,7 @@
   "ui.today.restUndo": "쉬어가기 취소",
   "ui.supplement.addTitle": "영양제 등록",
   "ui.supplement.name": "영양제 이름",
-  "ui.supplement.namePlaceholder": "예: 종합비타민",
+  "ui.supplement.namePlaceholder": "한두 글자만 적어도 찾아 드려요 (예: 밀크)",
   "ui.supplement.amount": "한 번에 섭취하는 양",
   "ui.supplement.amountPlaceholder": "예: 1정",
   "ui.supplement.slots": "언제 드세요? (여러 개 고를 수 있어요)",
@@ -72,5 +72,14 @@
   "ui.settings.exportWebNote": "내보내기는 휴대폰 앱에서 쓸 수 있어요.",
   "ui.settings.deleteAllDone": "모든 기록을 지웠어요.",
   "ui.settings.version": "버전",
-  "ui.settings.profileEdit": "내 정보 고치기"
+  "ui.settings.profileEdit": "내 정보 고치기",
+  "ui.supplement.pill": "{n}알",
+  "ui.supplement.amountCustom": "직접 입력",
+  "ui.supplement.amountCustomPlaceholder": "예: 1스푼, 1포",
+  "ui.supplement.saveAndMore": "등록하고 하나 더 추가",
+  "ui.supplement.added": "{name} 등록했어요. 다음 영양제를 적어 주세요.",
+  "ui.search.kind.ingredient": "성분",
+  "ui.search.kind.product": "해외 제품",
+  "ui.search.kind.mine": "전에 등록한 이름",
+  "ui.fab.add": "영양제 추가"
 }

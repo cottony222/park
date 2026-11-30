@@ -3,10 +3,12 @@ import { Alert, Platform, Pressable, ScrollView, StyleSheet, Text, View, type Vi
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors } from '../lib/config.ts';
 
-export function Screen({ children, scroll = true }: { children: ReactNode; scroll?: boolean }) {
+export function Screen({ children, scroll = true, floating }: { children: ReactNode; scroll?: boolean; floating?: ReactNode }) {
+  const content = [styles.content, floating ? { paddingBottom: 100 } : null];
   return (
     <SafeAreaView style={styles.screen} edges={['top', 'left', 'right']}>
-      {scroll ? <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">{children}</ScrollView> : <View style={styles.content}>{children}</View>}
+      {scroll ? <ScrollView contentContainerStyle={content} keyboardShouldPersistTaps="handled">{children}</ScrollView> : <View style={content}>{children}</View>}
+      {floating}
     </SafeAreaView>
   );
 }
@@ -84,4 +86,22 @@ export const styles = StyleSheet.create({
   chip: { paddingVertical: 9, paddingHorizontal: 14, borderRadius: 20, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: colors.milkPeach },
   chipOn: { backgroundColor: colors.milkPeach, borderColor: colors.accentPeach },
   chipText: { fontSize: 14, color: colors.text },
+});
+
+/** 화면 오른쪽 아래에 떠 있는 + 버튼 */
+export function Fab({ onPress, label }: { onPress: () => void; label: string }) {
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} style={({ pressed }) => [fabStyles.fab, pressed && { opacity: 0.8 }]}>
+      <Text style={fabStyles.plus}>＋</Text>
+    </Pressable>
+  );
+}
+
+const fabStyles = StyleSheet.create({
+  fab: {
+    position: 'absolute', right: 20, bottom: 20, width: 60, height: 60, borderRadius: 30,
+    backgroundColor: colors.accentPeach, alignItems: 'center', justifyContent: 'center',
+    shadowColor: '#4A3228', shadowOpacity: 0.2, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 5,
+  },
+  plus: { fontSize: 30, lineHeight: 34, color: colors.text, fontWeight: '700' },
 });

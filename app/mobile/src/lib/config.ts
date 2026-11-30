@@ -2,7 +2,9 @@
 import appConfig from '../../../shared/config/app.json';
 import slotsData from '../../../shared/data/slots.json';
 import profileOptions from '../../../shared/data/profile_options.json';
+import searchData from '../../../shared/data/search_names.json';
 import type { SlotId } from './types.ts';
+import type { NameItem } from './search.ts';
 
 export const config = appConfig;
 export const colors = appConfig.colors;
@@ -12,3 +14,6 @@ export const options = profileOptions;
 export function slotLabel(id: SlotId): string {
   return slots.find(s => s.id === id)?.label ?? id;
 }
+
+/** 이름 자동완성 후보 (성분 이름 + 해외 제품 목록 초안) */
+export const searchNames = searchData.items as NameItem[];

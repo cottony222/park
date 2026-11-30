@@ -2,7 +2,7 @@
 import { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
-import { Screen, Title, Card, Button, Note } from '../../components/ui.tsx';
+import { Screen, Title, Card, Button, Note, Fab } from '../../components/ui.tsx';
 import { DewSays } from '../../components/Dew.tsx';
 import { useStore } from '../../lib/store.tsx';
 import { t } from '../../lib/copy.ts';
@@ -42,7 +42,7 @@ export default function Today() {
   else if (days >= 2) bubble = t('dew.streak', { days });
 
   return (
-    <Screen>
+    <Screen floating={<Fab label={t('ui.fab.add')} onPress={() => router.push('/supplement/new')} />}>
       <Title>{t('ui.today.title')} <Text style={s.date}>{now.getMonth() + 1}월 {now.getDate()}일</Text></Title>
 
       <Card>
