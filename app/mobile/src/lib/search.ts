@@ -1,11 +1,20 @@
 // 영양제 이름 자동완성. 휴대폰 안에서만 검색하고 검색어를 밖으로 보내지 않는다.
 // 한두 글자, 초성(예: ㅁㅋ → 밀크씨슬), 영어, 다른 이름(실리마린 → 밀크씨슬)으로 찾는다.
 
+export interface ProductLabel {
+  servingSize: string; // 라벨의 1회 제공량 (예: 1 Softgel)
+  servingCount?: number; // 1회 제공량의 알 수
+  ingredients: { nutrientId?: string; name: string; amount: number; unit: string }[];
+  source: string; // 출처 URL
+  checkedAt: string; // 수집한 날짜
+}
+
 export interface NameItem {
   name: string;
   kind: 'ingredient' | 'product' | 'mine';
   brand?: string;
   aliases?: string[];
+  label?: ProductLabel;
 }
 
 const CHO = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];

@@ -31,7 +31,7 @@ export function IngredientEditor({ rows, onChange }: { rows: IngredientDraft[]; 
       <Note>{t('ui.ingredients.hint')}</Note>
       {rows.map(row => {
         const n = row.nutrientId ? nutrients.find(x => x.id === row.nutrientId) : findNutrient(row.name, nutrients);
-        const units = n ? Object.keys(n.units) : DEFAULT_UNITS;
+        const units = (n ? Object.keys(n.units) : DEFAULT_UNITS).filter(u => !u.startsWith('mcg') || u === row.unit); // mcg은 μg와 같아서 칩에서 숨김
         const sugg = focused === row.key ? suggest(row.name, pool, 5).filter(x => x.name !== row.name) : [];
         return (
           <View key={row.key} style={s.row}>

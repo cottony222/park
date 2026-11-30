@@ -40,6 +40,17 @@ export default function SupplementEdit() {
   }, [data.supplements]);
   const suggestions = nameFocused ? suggest(name, pool).filter(s => s.name !== name.trim()) : [];
 
+  // 제품을 고르면 라벨 성분표로 채운다 (이미 적은 성분표가 있으면 그대로 둔다)
+  const pickSuggestion = (item: NameItem) => {
+    setName(item.name);
+    setNameFocused(false);
+    if (item.label && ingredients.length === 0) {
+      setIngredients(item.label.ingredients.map((e, i) => ({ key: `l${i}`, name: e.name, amount: String(e.amount), unit: e.unit, nutrientId: e.nutrientId })));
+      if (item.label.servingCount && PILL_COUNTS.includes(item.label.servingCount)) setPills(item.label.servingCount);
+      setInfo(t('ui.ingredients.prefilled', { serving: item.label.servingCount ? t('ui.supplement.pill', { n: item.label.servingCount }) : item.label.servingSize }));
+    }
+  };
+
   const toggle = (slot: SlotId) => setPicked(p => (p.includes(slot) ? p.filter(x => x !== slot) : [...p, slot]));
 
   const resetForm = () => {
@@ -107,7 +118,7 @@ export default function SupplementEdit() {
           ref={nameRef}
           style={s.input}
           value={name}
-          onChangeText={v => { setName(v); setInfo(''); }}
+          onChangeText={v => setName(v)}
           onFocus={() => setNameFocused(true)}
           onBlur={() => setTimeout(() => setNameFocused(false), 150)}
           placeholder={t('ui.supplement.namePlaceholder')}
@@ -122,7 +133,7 @@ export default function SupplementEdit() {
               <Pressable
                 key={`${item.kind}:${item.name}`}
                 accessibilityRole="button"
-                onPress={() => { setName(item.name); setNameFocused(false); }}
+                onPress={() => pickSuggestion(item)}
                 style={({ pressed }) => [s.suggestRow, pressed && { backgroundColor: colors.milkPeach }]}
               >
                 <Text style={s.suggestIcon}>⌕</Text>

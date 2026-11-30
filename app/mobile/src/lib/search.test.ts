@@ -33,3 +33,19 @@ test('빈 검색어는 후보 없음, 최대 8개', () => {
   assert.equal(suggest('  ', items).length, 0);
   assert.ok(suggest('비', items).length <= 8);
 });
+
+test('제품 라벨 성분표: 기준표 성분은 단위가 맞고 양이 양수다', () => {
+  const nutrients = JSON.parse(readFileSync(new URL('../../../shared/data/nutrients.json', import.meta.url), 'utf8')).nutrients;
+  const withLabel = items.filter(i => i.label);
+  assert.ok(withLabel.length >= 10);
+  for (const i of withLabel) {
+    assert.ok(i.label!.source.startsWith('https://'), i.name);
+    for (const e of i.label!.ingredients) {
+      assert.ok(e.amount > 0, `${i.name} ${e.name}`);
+      if (e.nutrientId) {
+        const n = nutrients.find((x: { id: string }) => x.id === e.nutrientId);
+        assert.ok(n && n.units[e.unit] !== undefined, `${i.name} ${e.name} ${e.unit}`);
+      }
+    }
+  }
+});

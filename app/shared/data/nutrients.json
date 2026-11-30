@@ -10,14 +10,18 @@
    "aliases": [
     "vitamin a",
     "레티놀",
-    "베타카로틴"
+    "베타카로틴",
+    "retinol",
+    "beta-carotene"
    ],
    "category": "vitamin",
    "units": {
     "μg RAE": 1,
     "μg": 1,
     "mg": 1000,
-    "IU": 0.3
+    "IU": 0.3,
+    "mcg": 1,
+    "mcg RAE": 1
    },
    "reference": {
     "male": {
@@ -53,12 +57,16 @@
    "aliases": [
     "vitamin d",
     "비타민D3",
-    "콜레칼시페롤"
+    "콜레칼시페롤",
+    "vitamin d3",
+    "cholecalciferol",
+    "vitamin d-3"
    ],
    "category": "vitamin",
    "units": {
     "μg": 1,
-    "IU": 0.025
+    "IU": 0.025,
+    "mcg": 1
    },
    "reference": {
     "male": {
@@ -93,7 +101,8 @@
    "unit": "mg α-TE",
    "aliases": [
     "vitamin e",
-    "토코페롤"
+    "토코페롤",
+    "d-alpha tocopherol"
    ],
    "category": "vitamin",
    "units": {
@@ -135,11 +144,18 @@
    "aliases": [
     "vitamin k",
     "비타민K2",
-    "메나퀴논"
+    "메나퀴논",
+    "vitamin k2",
+    "vitamin k-2",
+    "menaquinone-7",
+    "mk-7",
+    "vitamin k1",
+    "phylloquinone"
    ],
    "category": "vitamin",
    "units": {
-    "μg": 1
+    "μg": 1,
+    "mcg": 1
    },
    "reference": {
     "male": {
@@ -166,7 +182,8 @@
    "unit": "mg",
    "aliases": [
     "vitamin c",
-    "아스코르브산"
+    "아스코르브산",
+    "ascorbic acid"
    ],
    "category": "vitamin",
    "units": {
@@ -206,7 +223,10 @@
    "unit": "mg",
    "aliases": [
     "티아민",
-    "thiamine"
+    "thiamine",
+    "thiamin",
+    "vitamin b1",
+    "vitamin b-1"
    ],
    "category": "vitamin",
    "units": {
@@ -237,7 +257,9 @@
    "unit": "mg",
    "aliases": [
     "리보플라빈",
-    "riboflavin"
+    "riboflavin",
+    "vitamin b2",
+    "vitamin b-2"
    ],
    "category": "vitamin",
    "units": {
@@ -269,7 +291,9 @@
    "aliases": [
     "niacin",
     "비타민B3",
-    "니코틴산아미드"
+    "니코틴산아미드",
+    "niacinamide",
+    "vitamin b3"
    ],
    "category": "vitamin",
    "units": {
@@ -309,7 +333,8 @@
    "unit": "mg",
    "aliases": [
     "비타민B5",
-    "pantothenic acid"
+    "pantothenic acid",
+    "vitamin b5"
    ],
    "category": "vitamin",
    "units": {
@@ -340,7 +365,10 @@
    "unit": "mg",
    "aliases": [
     "피리독신",
-    "pyridoxine"
+    "pyridoxine",
+    "vitamin b6",
+    "vitamin b-6",
+    "pyridoxal 5'-phosphate"
    ],
    "category": "vitamin",
    "units": {
@@ -384,7 +412,8 @@
    "category": "vitamin",
    "units": {
     "μg": 1,
-    "mg": 1000
+    "mg": 1000,
+    "mcg": 1
    },
    "reference": {
     "male": {
@@ -412,13 +441,16 @@
    "aliases": [
     "folate",
     "folic acid",
-    "메틸엽산"
+    "메틸엽산",
+    "methylfolate"
    ],
    "category": "vitamin",
    "units": {
     "μg DFE": 1,
     "μg": 1,
-    "mg": 1000
+    "mg": 1000,
+    "mcg": 1,
+    "mcg DFE": 1
    },
    "reference": {
     "male": {
@@ -454,12 +486,16 @@
    "aliases": [
     "코발라민",
     "b12",
-    "methylcobalamin"
+    "methylcobalamin",
+    "vitamin b12",
+    "vitamin b-12",
+    "cyanocobalamin"
    ],
    "category": "vitamin",
    "units": {
     "μg": 1,
-    "mg": 1000
+    "mg": 1000,
+    "mcg": 1
    },
    "reference": {
     "male": {
@@ -645,7 +681,8 @@
    "category": "mineral",
    "units": {
     "μg": 1,
-    "mg": 1000
+    "mg": 1000,
+    "mcg": 1
    },
    "reference": {
     "male": {
@@ -685,7 +722,8 @@
    "category": "mineral",
    "units": {
     "μg": 1,
-    "mg": 1000
+    "mg": 1000,
+    "mcg": 1
    },
    "reference": {
     "male": {
@@ -724,7 +762,8 @@
    "category": "mineral",
    "units": {
     "μg": 1,
-    "mg": 1000
+    "mg": 1000,
+    "mcg": 1
    },
    "reference": {
     "male": {
@@ -763,7 +802,8 @@
    "category": "mineral",
    "units": {
     "μg": 1,
-    "mg": 1000
+    "mg": 1000,
+    "mcg": 1
    },
    "reference": {
     "male": {
@@ -830,7 +870,10 @@
     "omega-3",
     "epa",
     "dha",
-    "피쉬오일"
+    "피쉬오일",
+    "eicosapentaenoic acid",
+    "docosahexaenoic acid",
+    "omega-3 fatty acids"
    ],
    "category": "functional",
    "units": {
@@ -844,11 +887,14 @@
    "unit": "억 CFU",
    "aliases": [
     "유산균",
-    "probiotics"
+    "probiotics",
+    "probiotic",
+    "probiotic blend"
    ],
    "category": "functional",
    "units": {
-    "억 CFU": 1
+    "억 CFU": 1,
+    "billion CFU": 10
    }
   },
   {
@@ -857,7 +903,9 @@
    "unit": "mg",
    "aliases": [
     "밀크씨슬",
-    "milk thistle"
+    "milk thistle",
+    "silymarin",
+    "silymarins"
    ],
    "category": "functional",
    "units": {
@@ -884,7 +932,9 @@
    "aliases": [
     "coq10",
     "코큐텐",
-    "유비퀴놀"
+    "유비퀴놀",
+    "coenzyme q10",
+    "ubiquinol"
    ],
    "category": "functional",
    "units": {
@@ -938,7 +988,8 @@
    "name": "L-테아닌",
    "unit": "mg",
    "aliases": [
-    "theanine"
+    "theanine",
+    "l-theanine"
    ],
    "category": "functional",
    "units": {

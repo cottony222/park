@@ -107,5 +107,6 @@
   "ui.info.edit": "수정하기",
   "ui.info.ingredientsTitle": "들어 있는 성분 (하루 섭취량 기준)",
   "ui.info.noIngredients": "아직 성분표가 없어요. 수정하기에서 입력할 수 있어요.",
-  "ui.info.perDay": "하루 {times}번 · 한 번에 {amount}"
+  "ui.info.perDay": "하루 {times}번 · 한 번에 {amount}",
+  "ui.ingredients.prefilled": "제품 라벨의 성분표({serving} 기준)를 채웠어요. 가지고 계신 제품 라벨과 같은지 확인해 주세요."
 }
