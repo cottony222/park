@@ -1,2 +1,3 @@
 data/raw/
 __pycache__/
+data/htfs_products.json

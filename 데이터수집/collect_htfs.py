@@ -8,7 +8,7 @@
 사용법
   1) 인증키 준비: 환경변수 DATA_GO_KR_KEY 에 공공데이터포털 '일반 인증키(Decoding)'
      또는 --key-file 경로의 파일 첫 줄에 같은 키
-  2) 시험:   python3 collect_htfs.py --pages 1
+  2) 시험:   python3 collect_htfs.py --pages 1   (상세 100건)
   3) 전체:   python3 collect_htfs.py
   4) 다시 만들기만: python3 collect_htfs.py --build-only
 
@@ -27,6 +27,7 @@ import urllib.parse
 import urllib.request
 from collections import Counter
 
+from ingredient_names import standard_name
 from parse_standard import parse_standard
 
 BASE = "https://apis.data.go.kr/1471000/HtfsInfoService03"
@@ -172,6 +173,36 @@ def collect_list(key, max_pages, rows_per_page):
     return st
 
 
+def collect_detail_pages(key, max_pages, rows_per_page):
+    """상세 API(getHtfsItem01)를 신고번호 없이 쪽 단위로 받는다.
+    목록 API에는 기준규격이 없어서, 이 방식이 호출 수가 가장 적다 (100건씩 약 470번)."""
+    st = load_state()
+    page = st.get("detail_next_page", 1)
+    fetched = 0
+    while True:
+        if max_pages and fetched >= max_pages:
+            break
+        data = call("getHtfsItem01", {"pageNo": page, "numOfRows": rows_per_page}, key)
+        rows, total = rows_of(data)
+        st["total"] = total
+        if not rows:
+            break
+        with open(ITEM_FILE, "a", encoding="utf-8") as f:
+            for r in rows:
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+        if page == 1:
+            print("응답 필드:", ", ".join(rows[0].keys()))
+        print(f"상세 {page}쪽: {len(rows)}건 (전체 {total}건)", flush=True)
+        page += 1
+        fetched += 1
+        st["detail_next_page"] = page
+        save_state(st)
+        if (page - 1) * rows_per_page >= total:
+            break
+        time.sleep(0.4)
+    return st
+
+
 def read_jsonl(path):
     if not os.path.exists(path):
         return []
@@ -224,14 +255,16 @@ def build():
     os.makedirs(DATA, exist_ok=True)
     with open(os.path.join(DATA, "htfs_ingredients.csv"), "w", encoding="utf-8-sig", newline="") as fcsv:
         w = csv.writer(fcsv)
-        w.writerow(["품목제조번호", "제품명", "업체명", "성분", "표시량", "단위", "기준량", "원문"])
+        w.writerow(["품목제조번호", "제품명", "업체명", "표준성분명", "표기성분명", "표시량", "단위", "기준량", "원문"])
         for pid, r in merged.items():
             ings = parse_standard(pick(r, "standard"))
+            for i in ings:
+                i["std"] = standard_name(i["name"])
             if ings:
                 with_ing += 1
             for i in ings:
-                ing_counter[i["name"]] += 1
-                w.writerow([pid, pick(r, "name"), pick(r, "company"), i["name"], i["amount"], i["unit"], i["basis"], i["raw"]])
+                ing_counter[i["std"]] += 1
+                w.writerow([pid, pick(r, "name"), pick(r, "company"), i["std"], i["name"], i["amount"], i["unit"], i["basis"], i["raw"]])
             products.append(
                 {
                     "id": pid,
@@ -243,14 +276,31 @@ def build():
                     "function": pick(r, "function"),
                     "caution": pick(r, "caution"),
                     "ingredients": ings,
+                    "export_only": "수출용" in pick(r, "name"),
                 }
             )
     with open(os.path.join(DATA, "htfs_products.json"), "w", encoding="utf-8") as f:
         json.dump(products, f, ensure_ascii=False)
+    # 앱용 가벼운 파일: 제품 검색과 성분 표시에 필요한 것만
+    lite = [
+        {
+            "id": p["id"],
+            "n": p["name"],
+            "c": p["company"],
+            "s": p["serving"],
+            "i": [[i["std"], i["amount"], i["unit"], i["basis"]] for i in p["ingredients"]],
+        }
+        for p in products
+        if not p["export_only"]          # 수출 전용 제품은 국내 판매가 아니라 앱 검색에서 뺀다
+    ]
+    with open(os.path.join(DATA, "htfs_app_lite.json"), "w", encoding="utf-8") as f:
+        json.dump(lite, f, ensure_ascii=False, separators=(",", ":"))
     lines = [
         f"제품 수: {len(products)}",
         f"성분을 뽑아낸 제품 수: {with_ing}",
-        f"서로 다른 성분 이름 수: {len(ing_counter)}",
+        f"수출 전용 제품 수(앱용 파일에서 제외): {sum(1 for p in products if p['export_only'])}",
+        f"앱용 파일 제품 수: {len(lite)}",
+        f"서로 다른 표준 성분명 수: {len(ing_counter)}",
         "많이 나온 성분 상위 40개:",
     ] + [f"  {n}\t{c}" for n, c in ing_counter.most_common(40)]
     with open(os.path.join(DATA, "summary.txt"), "w", encoding="utf-8") as f:
@@ -271,8 +321,7 @@ def main():
         key = load_key(a.key_file)
         if not key:
             raise SystemExit("인증키가 없습니다. DATA_GO_KR_KEY 환경변수나 --key-file 을 지정하세요.")
-        collect_list(key, a.pages, a.rows)
-        collect_items(key, a.max_item_calls)
+        collect_detail_pages(key, a.pages, a.rows)
     build()
 
 
