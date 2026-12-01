@@ -1,12 +1,15 @@
-// 필듀(PillDue) 시제품 v0.1 — 대외비
+// 필듀(PillDue) 시제품 v0.2 — 대외비
 // 화면: 오늘 · 내 영양제 · 등록(검색) · 분석 · 마이
-// 데이터: 식품의약품안전처 건강기능식품정보 일부(355개 제품). 저장 기능 없음(앱을 닫으면 초기화).
+// 데이터: 식품의약품안전처 건강기능식품정보 일부(355개 제품).
+// v0.2: 기기 안 암호화 저장(expo-secure-store), 시간대별 매일 섭취 알림(expo-notifications, 로컬 알림)
 // 주의: 권장량·상한량은 기획 검토용 참고값이며 전문가 검증 전이다.
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Modal, Platform, Pressable, ScrollView, StatusBar, StyleSheet, Text, TextInput, View,
+  AppState, Modal, Platform, Pressable, ScrollView, StatusBar, StyleSheet, Switch, Text, TextInput, View,
 } from 'react-native';
+import * as Notifications from 'expo-notifications';
+import * as SecureStore from 'expo-secure-store';
 // 제품 데이터는 파일 맨 아래에 들어 있음 (Snack용 한 파일 버전)
 
 // ---------- 디자인 ----------
@@ -70,6 +73,106 @@ const CONFLICTS = [
   { a: '칼슘', b: '철', msg: '칼슘과 철분은 같이 먹으면 철 흡수가 줄어요. 2시간 이상 간격을 두세요.' },
   { a: '칼슘', b: '아연', msg: '칼슘과 아연은 흡수 경쟁이 있어요. 가능하면 다른 시간에 드세요.' },
 ];
+
+// ---------- 저장 (기기 안) ----------
+// 휴대폰: expo-secure-store(키체인/키스토어 암호화). 웹 미리보기: 브라우저 저장소.
+const IS_WEB = Platform.OS === 'web';
+const STORE_KEY = 'pilldue.v1';
+const DEFAULT_TIMES = { fast: '07:30', morning: '08:30', lunch: '12:30', dinner: '18:30', bed: '22:30' };
+
+const today = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+
+async function loadState() {
+  try {
+    const raw = IS_WEB ? globalThis.localStorage?.getItem(STORE_KEY) : await SecureStore.getItemAsync(STORE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+async function saveState(state) {
+  // 암호화 저장소는 값이 작을수록 안전해서 기록은 최근 14일만 남긴다
+  const hist = Object.fromEntries(Object.entries(state.hist || {}).sort().slice(-14));
+  const raw = JSON.stringify({ ...state, hist });
+  try {
+    if (IS_WEB) globalThis.localStorage?.setItem(STORE_KEY, raw);
+    else await SecureStore.setItemAsync(STORE_KEY, raw);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function clearState() {
+  try {
+    if (IS_WEB) globalThis.localStorage?.removeItem(STORE_KEY);
+    else await SecureStore.deleteItemAsync(STORE_KEY);
+  } catch { /* 지울 것이 없으면 무시 */ }
+}
+
+// 연속 기록: 어제부터 거꾸로, 그날 등록한 영양제를 모두 챙긴 날 수 (오늘을 다 챙겼으면 오늘 포함)
+function streakOf(hist, doneToday, totalToday) {
+  let n = totalToday > 0 && doneToday >= totalToday ? 1 : 0;
+  const d = new Date();
+  for (let k = 1; k <= 30; k += 1) {
+    d.setDate(d.getDate() - 1);
+    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const h = hist[key];
+    if (h && h[1] > 0 && h[0] >= h[1]) n += 1;
+    else break;
+  }
+  return n;
+}
+
+// ---------- 알림 (로컬, 서버 없음) ----------
+if (!IS_WEB) {
+  Notifications.setNotificationHandler({
+    handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: true, shouldSetBadge: false }),
+  });
+}
+
+// 시간대마다 매일 알림 1개. 바뀔 때마다 전부 지우고 다시 예약한다.
+async function syncNotifications(items, notif, byId) {
+  if (IS_WEB) return { ok: false, reason: 'web' };
+  try {
+    await Notifications.cancelAllScheduledNotificationsAsync();
+    if (!notif.on || !items.length) return { ok: true, count: 0 };
+    const perm = await Notifications.getPermissionsAsync();
+    if (!perm.granted) return { ok: false, reason: 'perm' };
+    if (Platform.OS === 'android') {
+      await Notifications.setNotificationChannelAsync('intake', { name: '섭취 알림', importance: Notifications.AndroidImportance.HIGH });
+    }
+    let count = 0;
+    for (const s of SLOTS) {
+      const list = items.filter((it) => it.slot === s.k);
+      if (!list.length) continue;
+      const [hour, minute] = (notif.times[s.k] || DEFAULT_TIMES[s.k]).split(':').map(Number);
+      const names = list.map((it) => byId[it.pid]?.n).filter(Boolean);
+      await Notifications.scheduleNotificationAsync({
+        content: {
+          title: `듀가 톡톡! ${s.t} 섭취 시간이야`,
+          body: names.length > 2 ? `${names.slice(0, 2).join(', ')} 외 ${names.length - 2}개` : names.join(', '),
+          data: { slot: s.k },
+        },
+        trigger: { type: Notifications.SchedulableTriggerInputTypes.DAILY, hour, minute, channelId: 'intake' },
+      });
+      count += 1;
+    }
+    return { ok: true, count };
+  } catch (e) {
+    return { ok: false, reason: 'error', message: String(e?.message || e) };
+  }
+}
+
+const shiftTime = (hhmm, delta) => {
+  const [h, m] = hhmm.split(':').map(Number);
+  const t = (((h * 60 + m + delta) % 1440) + 1440) % 1440;
+  return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
+};
 
 // ---------- 검색 ----------
 const SYNONYM = {
@@ -175,7 +278,7 @@ function analyze(items) {
 }
 
 // ---------- 화면들 ----------
-function TodayScreen({ items, checks, toggle, goAdd, addSample, byId }) {
+function TodayScreen({ items, checks, toggle, goAdd, addSample, byId, streak, notifOn, goNotif }) {
   const total = items.length;
   const done = items.filter((it) => checks[it.pid]).length;
   if (!total) {
@@ -203,11 +306,19 @@ function TodayScreen({ items, checks, toggle, goAdd, addSample, byId }) {
         <View style={{ flex: 1 }}>
           <Text style={st.sub}>오늘 챙긴 영양제</Text>
           <Text style={st.big}>{done} / {total}</Text>
+          {streak > 0 && <Text style={st.itemSub}>연속 {streak}일 기록 중</Text>}
           <View style={st.track}><View style={[st.fill, { width: `${(done / total) * 100}%` }]} /></View>
         </View>
         <Dew size={78} mood={all ? 'happy' : 'smile'} />
       </View>
       {all && <Bubble>섭취 기록 완료! 오늘도 나를 챙겼네.</Bubble>}
+      {!notifOn && (
+        <Pressable onPress={goNotif} style={[st.card, st.row]}>
+          <Text style={{ fontSize: 18, marginRight: 8 }}>⏰</Text>
+          <Text style={[st.itemSub, { flex: 1 }]}>듀가 시간 맞춰 알려줄까? 마이에서 섭취 알림을 켜 보세요.</Text>
+          <Text style={{ color: C.pointDark, fontWeight: '700' }}>켜기</Text>
+        </Pressable>
+      )}
       {SLOTS.map((s) => {
         const list = items.filter((it) => it.slot === s.k);
         if (!list.length) return null;
@@ -362,22 +473,56 @@ function AnalysisScreen({ items, autoFix }) {
   );
 }
 
-function MyScreen() {
+function MyScreen({ notif, setNotif, notifStatus, onEnable, onReset, saved }) {
+  const [confirm, setConfirm] = useState(false);
+  const statusText = IS_WEB
+    ? '웹 미리보기에서는 알림이 울리지 않아요. 휴대폰 Expo Go에서 확인하세요.'
+    : notifStatus.reason === 'perm'
+      ? '알림 권한이 꺼져 있어요. 휴대폰 설정에서 필듀(Expo Go) 알림을 허용해 주세요.'
+      : notifStatus.reason === 'error'
+        ? `알림 예약에 실패했어요: ${notifStatus.message}`
+        : notif.on
+          ? `매일 ${notifStatus.count || 0}개 시간대에 알려드려요.`
+          : '알림이 꺼져 있어요.';
   return (
     <ScrollView contentContainerStyle={st.page}>
       <Text style={st.h1}>마이</Text>
       <View style={[st.card, st.row, { backgroundColor: C.peachSoft }]}>
         <View style={{ flex: 1 }}>
           <Text style={st.itemName}>내 정보는 내가 관리해요</Text>
-          <Text style={st.itemSub}>건강정보 저장 위치: 이 기기</Text>
+          <Text style={st.itemSub}>저장 위치: {IS_WEB ? '이 브라우저 (미리보기)' : '이 기기 (암호화 저장)'}</Text>
+          <Text style={st.itemSub}>{saved ? '자동 저장됨' : '저장 중…'}</Text>
         </View>
         <Dew size={64} />
       </View>
       <Bubble>네 정보는 이 휴대폰 안에만 있어.</Bubble>
-      {['기본 정보 (성별·나이)', '건강 목표 · 복용약', '임신·수유 상태', '섭취 알림 시간', '내 데이터 내보내기', '모든 데이터 삭제'].map((t) => (
-        <View key={t} style={[st.card, st.row]}><Text style={[st.itemName, { flex: 1, color: t === '모든 데이터 삭제' ? C.red : C.text }]}>{t}</Text><Text style={st.sub}>준비 중</Text></View>
+
+      <View style={st.card}>
+        <View style={st.row}>
+          <Text style={[st.slotTitle, { flex: 1, marginBottom: 0 }]}>⏰ 섭취 알림</Text>
+          <Switch value={notif.on} onValueChange={(v) => (v ? onEnable() : setNotif({ ...notif, on: false }))}
+            trackColor={{ true: C.point, false: C.line }} thumbColor="#fff" activeThumbColor="#fff" />
+        </View>
+        <Text style={[st.itemSub, { marginBottom: 6 }]}>{statusText}</Text>
+        {SLOTS.map((s) => (
+          <View key={s.k} style={[st.row, { paddingVertical: 6, borderTopWidth: 1, borderTopColor: C.line }]}>
+            <Text style={[st.itemName, { flex: 1, fontSize: 14 }]}>{s.t}</Text>
+            <Pressable onPress={() => setNotif({ ...notif, times: { ...notif.times, [s.k]: shiftTime(notif.times[s.k], -30) } })} style={st.step}><Text style={st.stepText}>−</Text></Pressable>
+            <Text style={[st.itemName, { width: 58, textAlign: 'center' }]}>{notif.times[s.k]}</Text>
+            <Pressable onPress={() => setNotif({ ...notif, times: { ...notif.times, [s.k]: shiftTime(notif.times[s.k], 30) } })} style={st.step}><Text style={st.stepText}>＋</Text></Pressable>
+          </View>
+        ))}
+        <Text style={st.foot}>영양제를 등록한 시간대에만 알림이 가요. 시간은 30분씩 바꿀 수 있어요.</Text>
+      </View>
+
+      {['기본 정보 (성별·나이)', '건강 목표 · 복용약', '임신·수유 상태'].map((t) => (
+        <View key={t} style={[st.card, st.row]}><Text style={[st.itemName, { flex: 1 }]}>{t}</Text><Text style={st.sub}>준비 중</Text></View>
       ))}
-      <Text style={st.foot}>필듀 시제품 v0.1 · 대외비{'\n'}제품 정보 출처: 식품의약품안전처 건강기능식품정보(공공데이터포털){'\n'}시제품은 저장 기능이 없어 앱을 닫으면 처음으로 돌아가요.</Text>
+      <Pressable onPress={() => (confirm ? (onReset(), setConfirm(false)) : setConfirm(true))} style={[st.card, st.row, confirm && { borderColor: C.red }]}>
+        <Text style={[st.itemName, { flex: 1, color: C.red }]}>{confirm ? '한 번 더 누르면 모두 지워져요' : '모든 데이터 삭제'}</Text>
+        <Text style={st.sub}>{confirm ? '삭제' : ''}</Text>
+      </Pressable>
+      <Text style={st.foot}>필듀 시제품 v0.2 · 대외비{'\n'}제품 정보 출처: 식품의약품안전처 건강기능식품정보(공공데이터포털){'\n'}내 영양제, 체크 기록, 알림 설정은 이 기기에만 저장돼요.</Text>
     </ScrollView>
   );
 }
@@ -431,9 +576,97 @@ export default function App() {
   const byId = useMemo(() => Object.fromEntries(PRODUCTS.map((p) => [p.id, p])), []);
   const [tab, setTab] = useState('today');
   const [items, setItems] = useState([]);       // [{pid, slot}]
-  const [checks, setChecks] = useState({});
+  const [checks, setChecks] = useState({});      // 오늘 체크 {pid: true}
+  const [day, setDay] = useState(today());
+  const [hist, setHist] = useState({});          // {날짜: [챙긴 수, 전체 수]}
+  const [notif, setNotif] = useState({ on: false, times: DEFAULT_TIMES });
+  const [notifStatus, setNotifStatus] = useState({ ok: true, count: 0 });
+  const [loaded, setLoaded] = useState(false);
+  const [saved, setSaved] = useState(true);
   const [sheet, setSheet] = useState(null);
   const [toast, setToast] = useState('');
+  const stateRef = useRef(null);
+  stateRef.current = { items, checks, day, hist };
+
+  // 날짜가 바뀌면 어제 기록을 남기고 오늘 체크를 비운다
+  const rollDay = () => {
+    const now = today();
+    const cur = stateRef.current;
+    if (cur.day === now) return;
+    const done = cur.items.filter((it) => cur.checks[it.pid]).length;
+    setHist((h) => ({ ...h, [cur.day]: [done, cur.items.length] }));
+    setChecks({});
+    setDay(now);
+  };
+
+  // 처음 켤 때 기기에서 불러오기
+  useEffect(() => {
+    (async () => {
+      const s = await loadState();
+      if (s) {
+        const its = (s.items || []).map(([pid, slot]) => ({ pid, slot })).filter((x) => byId[x.pid]);
+        const h = { ...(s.hist || {}) };
+        let ch = Object.fromEntries((s.done || []).map((id) => [id, true]));
+        if (s.day && s.day !== today()) {             // 마지막으로 연 날이 오늘이 아니면
+          h[s.day] = [its.filter((it) => ch[it.pid]).length, its.length];
+          ch = {};
+        }
+        setItems(its);
+        setChecks(ch);
+        setHist(h);
+        if (s.notif) setNotif({ on: !!s.notif.on, times: { ...DEFAULT_TIMES, ...(s.notif.times || {}) } });
+      }
+      setDay(today());
+      setLoaded(true);
+    })();
+  }, [byId]);
+
+  // 바뀔 때마다 기기에 저장
+  useEffect(() => {
+    if (!loaded) return;
+    setSaved(false);
+    const state = {
+      v: 1, day,
+      items: items.map((x) => [x.pid, x.slot]),
+      done: Object.keys(checks).filter((k) => checks[k]),
+      hist, notif,
+    };
+    saveState(state).then(setSaved);
+  }, [loaded, items, checks, day, hist, notif]);
+
+  // 영양제나 알림 설정이 바뀌면 알림 다시 예약
+  useEffect(() => {
+    if (!loaded) return;
+    syncNotifications(items, notif, byId).then(setNotifStatus);
+  }, [loaded, items, notif, byId]);
+
+  // 앱으로 돌아올 때 날짜 확인, 알림을 누르면 오늘 탭으로
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (s) => { if (s === 'active') rollDay(); });
+    let resp;
+    if (!IS_WEB) resp = Notifications.addNotificationResponseReceivedListener(() => setTab('today'));
+    return () => { sub.remove(); resp?.remove(); };
+  }, []);
+
+  const enableNotif = async () => {
+    if (IS_WEB) { setNotif((n) => ({ ...n, on: true })); return; }
+    try {
+      const cur = await Notifications.getPermissionsAsync();
+      const res = cur.granted ? cur : await Notifications.requestPermissionsAsync();
+      if (!res.granted) { setNotifStatus({ ok: false, reason: 'perm' }); say('알림 권한을 허용해 주세요'); return; }
+      setNotif((n) => ({ ...n, on: true }));
+      say('섭취 알림을 켰어요');
+    } catch (e) {
+      setNotifStatus({ ok: false, reason: 'error', message: String(e?.message || e) });
+    }
+  };
+  const resetAll = async () => {
+    await clearState();
+    if (!IS_WEB) { try { await Notifications.cancelAllScheduledNotificationsAsync(); } catch { /* 없음 */ } }
+    setItems([]); setChecks({}); setHist({}); setNotif({ on: false, times: DEFAULT_TIMES });
+    say('모든 데이터를 지웠어요');
+  };
+  const streak = streakOf(hist, items.filter((it) => checks[it.pid]).length, items.length);
 
   const say = (m) => { setToast(m); setTimeout(() => setToast(''), 1800); };
   const add = (p, slot) => {
@@ -465,11 +698,11 @@ export default function App() {
   return (
     <View style={st.root}>
       <View style={{ flex: 1 }}>
-        {tab === 'today' && <TodayScreen items={items} checks={checks} byId={byId} toggle={(id) => setChecks((c) => ({ ...c, [id]: !c[id] }))} goAdd={() => setTab('add')} addSample={addSample} />}
+        {tab === 'today' && <TodayScreen items={items} checks={checks} byId={byId} streak={streak} notifOn={notif.on} goNotif={() => setTab('my')} toggle={(id) => { rollDay(); setChecks((c) => ({ ...c, [id]: !c[id] })); }} goAdd={() => setTab('add')} addSample={addSample} />}
         {tab === 'mine' && <MineScreen items={items} byId={byId} remove={(id) => setItems((xs) => xs.filter((x) => x.pid !== id))} setSlot={(id, s) => setItems((xs) => xs.map((x) => (x.pid === id ? { ...x, slot: s } : x)))} goAnalysis={() => setTab('analysis')} goAdd={() => setTab('add')} />}
         {tab === 'add' && <AddScreen open={setSheet} />}
         {tab === 'analysis' && <AnalysisScreen items={items} autoFix={autoFix} />}
-        {tab === 'my' && <MyScreen />}
+        {tab === 'my' && <MyScreen notif={notif} setNotif={setNotif} notifStatus={notifStatus} onEnable={enableNotif} onReset={resetAll} saved={saved} />}
       </View>
       {!!toast && <View style={st.toast}><Text style={{ color: '#fff' }}>{toast}</Text></View>}
       <View style={st.tabbar}>
@@ -528,6 +761,8 @@ const st = StyleSheet.create({
   plus: { width: 42, height: 42, borderRadius: 21, backgroundColor: C.point, alignItems: 'center', justifyContent: 'center', marginTop: -16 },
   dim: { flex: 1, backgroundColor: 'rgba(74,50,40,0.35)', justifyContent: 'flex-end' },
   sheet: { maxHeight: '88%', backgroundColor: C.bg, borderTopLeftRadius: 22, borderTopRightRadius: 22, padding: 18, paddingBottom: 30 },
+  step: { width: 34, height: 30, borderRadius: 8, borderWidth: 1, borderColor: C.line, alignItems: 'center', justifyContent: 'center', backgroundColor: C.card },
+  stepText: { fontSize: 16, color: C.text, fontWeight: '700' },
   toast: { position: 'absolute', bottom: 90, alignSelf: 'center', backgroundColor: 'rgba(74,50,40,0.9)', paddingHorizontal: 16, paddingVertical: 10, borderRadius: 20 },
 });
 
