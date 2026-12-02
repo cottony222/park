@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "profile",
+  "title": "건강 프로필 (기기에만 저장)",
+  "type": "object",
+  "required": ["ageConfirmed15", "disclaimerAcceptedAt", "sex", "ageBand", "pregnancy"],
+  "properties": {
+    "ageConfirmed15": { "const": true, "description": "만 15세 이상 확인" },
+    "disclaimerAcceptedAt": { "type": "string", "format": "date-time" },
+    "sex": { "enum": ["female", "male"] },
+    "ageBand": { "enum": ["15-18", "19-29", "30-49", "50-64", "65-74", "75+"] },
+    "pregnancy": { "enum": ["none", "preparing", "pregnant", "breastfeeding", "not_asked"] }
+  },
+  "additionalProperties": false
+}

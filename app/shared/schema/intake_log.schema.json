@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "intake_log",
+  "title": "섭취 기록 (기기에만 저장)",
+  "description": "날짜·시간대·영양제마다 한 줄. 쉬어가기는 supplementId 없이 kind=rest로 기록한다.",
+  "type": "object",
+  "required": ["date", "kind"],
+  "properties": {
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "kind": { "enum": ["taken", "rest"] },
+    "slot": { "enum": ["wake", "breakfast", "lunch", "dinner", "bedtime"] },
+    "supplementId": { "type": "string" },
+    "checkedAt": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

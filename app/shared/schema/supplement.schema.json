@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "supplement",
+  "title": "등록한 영양제 (기기에만 저장)",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "slots",
+    "amountPerTime",
+    "createdAt"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "slots": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "wake",
+          "breakfast",
+          "lunch",
+          "dinner",
+          "bedtime"
+        ]
+      }
+    },
+    "amountPerTime": {
+      "type": "string",
+      "maxLength": 20,
+      "description": "예: 1정, 2캡슐"
+    },
+    "memo": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "archived": {
+      "type": "boolean",
+      "default": false
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "ingredients": {
+      "type": "array",
+      "description": "성분표. 1회 섭취량 기준",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "amount",
+          "unit"
+        ],
+        "properties": {
+          "nutrientId": {
+            "type": "string",
+            "description": "shared/data/nutrients.json의 id"
+          },
+          "name": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "unit": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

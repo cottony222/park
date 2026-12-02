@@ -1,0 +1,23 @@
+{
+  "$comment": "앱 이름은 상표 확인 전이라 미확정. 이름을 바꿀 때는 이 파일만 고친다. 문구에서는 {appName}, {mascotName}으로 불러 쓴다.",
+  "appName": "필듀",
+  "appNameEn": "PillDue",
+  "mascotName": "듀",
+  "bundleIdPrefix": "com.example.supplementapp",
+  "minAge": 15,
+  "colors": {
+    "background": "#FFF8F2",
+    "milkPeach": "#FFE0CC",
+    "accentPeach": "#F4A583",
+    "text": "#4A3228",
+    "textSub": "#8A6F62",
+    "statusCheck": "#D64562",
+    "statusAdjust": "#E8B200",
+    "statusOk": "#3E9B5F"
+  },
+  "privacy": {
+    "healthDataStorage": "device-only",
+    "analyticsSdk": false,
+    "adsSdk": false
+  }
+}

@@ -1,0 +1,2044 @@
+{
+ "$comment": "이름 자동완성 후보. kind=ingredient는 성분 이름, kind=product는 해외 직구 제품. product의 label은 미국 NIH 영양제 라벨 DB(DSLD, 공공 자료)에서 모은 1회 제공량 기준 성분표이며 source에 출처가 있다. 같은 이름의 다른 용량·버전이 있을 수 있다. 가격·추천·구매 링크는 넣지 않는다.",
+ "items": [
+  {
+   "name": "종합비타민",
+   "kind": "ingredient",
+   "aliases": [
+    "멀티비타민",
+    "multivitamin"
+   ]
+  },
+  {
+   "name": "비타민A",
+   "kind": "ingredient",
+   "aliases": [
+    "vitamin a",
+    "레티놀"
+   ]
+  },
+  {
+   "name": "비타민B 컴플렉스",
+   "kind": "ingredient",
+   "aliases": [
+    "비타민B군",
+    "b complex",
+    "b-complex"
+   ]
+  },
+  {
+   "name": "비타민B1",
+   "kind": "ingredient",
+   "aliases": [
+    "티아민",
+    "thiamine"
+   ]
+  },
+  {
+   "name": "비타민B2",
+   "kind": "ingredient",
+   "aliases": [
+    "리보플라빈",
+    "riboflavin"
+   ]
+  },
+  {
+   "name": "비타민B6",
+   "kind": "ingredient",
+   "aliases": [
+    "피리독신",
+    "pyridoxine"
+   ]
+  },
+  {
+   "name": "비타민B12",
+   "kind": "ingredient",
+   "aliases": [
+    "코발라민",
+    "메틸코발라민",
+    "b12",
+    "methylcobalamin"
+   ]
+  },
+  {
+   "name": "비타민C",
+   "kind": "ingredient",
+   "aliases": [
+    "아스코르브산",
+    "vitamin c"
+   ]
+  },
+  {
+   "name": "비타민D",
+   "kind": "ingredient",
+   "aliases": [
+    "비타민D3",
+    "콜레칼시페롤",
+    "vitamin d",
+    "d3"
+   ]
+  },
+  {
+   "name": "비타민E",
+   "kind": "ingredient",
+   "aliases": [
+    "토코페롤",
+    "vitamin e"
+   ]
+  },
+  {
+   "name": "비타민K2",
+   "kind": "ingredient",
+   "aliases": [
+    "메나퀴논",
+    "mk-7",
+    "vitamin k2"
+   ]
+  },
+  {
+   "name": "엽산",
+   "kind": "ingredient",
+   "aliases": [
+    "폴산",
+    "folate",
+    "folic acid",
+    "메틸엽산"
+   ]
+  },
+  {
+   "name": "비오틴",
+   "kind": "ingredient",
+   "aliases": [
+    "biotin",
+    "비타민B7"
+   ]
+  },
+  {
+   "name": "나이아신",
+   "kind": "ingredient",
+   "aliases": [
+    "niacin",
+    "비타민B3"
+   ]
+  },
+  {
+   "name": "칼슘",
+   "kind": "ingredient",
+   "aliases": [
+    "calcium"
+   ]
+  },
+  {
+   "name": "마그네슘",
+   "kind": "ingredient",
+   "aliases": [
+    "magnesium",
+    "마그네슘 글리시네이트"
+   ]
+  },
+  {
+   "name": "아연",
+   "kind": "ingredient",
+   "aliases": [
+    "zinc"
+   ]
+  },
+  {
+   "name": "철분",
+   "kind": "ingredient",
+   "aliases": [
+    "iron",
+    "철"
+   ]
+  },
+  {
+   "name": "셀레늄",
+   "kind": "ingredient",
+   "aliases": [
+    "selenium",
+    "셀렌"
+   ]
+  },
+  {
+   "name": "크롬",
+   "kind": "ingredient",
+   "aliases": [
+    "chromium"
+   ]
+  },
+  {
+   "name": "요오드",
+   "kind": "ingredient",
+   "aliases": [
+    "iodine"
+   ]
+  },
+  {
+   "name": "칼륨",
+   "kind": "ingredient",
+   "aliases": [
+    "potassium"
+   ]
+  },
+  {
+   "name": "오메가3",
+   "kind": "ingredient",
+   "aliases": [
+    "omega-3",
+    "피쉬오일",
+    "fish oil",
+    "EPA",
+    "DHA",
+    "크릴오일"
+   ]
+  },
+  {
+   "name": "유산균",
+   "kind": "ingredient",
+   "aliases": [
+    "프로바이오틱스",
+    "probiotics",
+    "락토바실러스"
+   ]
+  },
+  {
+   "name": "프리바이오틱스",
+   "kind": "ingredient",
+   "aliases": [
+    "prebiotics",
+    "식이섬유"
+   ]
+  },
+  {
+   "name": "밀크씨슬",
+   "kind": "ingredient",
+   "aliases": [
+    "밀크시슬",
+    "실리마린",
+    "silymarin",
+    "milk thistle"
+   ]
+  },
+  {
+   "name": "루테인",
+   "kind": "ingredient",
+   "aliases": [
+    "lutein",
+    "지아잔틴",
+    "마리골드"
+   ]
+  },
+  {
+   "name": "코엔자임Q10",
+   "kind": "ingredient",
+   "aliases": [
+    "CoQ10",
+    "코큐텐",
+    "유비퀴놀",
+    "ubiquinol"
+   ]
+  },
+  {
+   "name": "홍삼",
+   "kind": "ingredient",
+   "aliases": [
+    "진세노사이드",
+    "인삼",
+    "red ginseng"
+   ]
+  },
+  {
+   "name": "글루코사민",
+   "kind": "ingredient",
+   "aliases": [
+    "glucosamine"
+   ]
+  },
+  {
+   "name": "콘드로이친",
+   "kind": "ingredient",
+   "aliases": [
+    "chondroitin"
+   ]
+  },
+  {
+   "name": "MSM",
+   "kind": "ingredient",
+   "aliases": [
+    "식이유황",
+    "methylsulfonylmethane"
+   ]
+  },
+  {
+   "name": "콜라겐",
+   "kind": "ingredient",
+   "aliases": [
+    "collagen",
+    "저분자 콜라겐"
+   ]
+  },
+  {
+   "name": "히알루론산",
+   "kind": "ingredient",
+   "aliases": [
+    "hyaluronic acid"
+   ]
+  },
+  {
+   "name": "L-테아닌",
+   "kind": "ingredient",
+   "aliases": [
+    "테아닌",
+    "theanine"
+   ]
+  },
+  {
+   "name": "멜라토닌",
+   "kind": "ingredient",
+   "aliases": [
+    "melatonin"
+   ]
+  },
+  {
+   "name": "글리신",
+   "kind": "ingredient",
+   "aliases": [
+    "glycine"
+   ]
+  },
+  {
+   "name": "아르기닌",
+   "kind": "ingredient",
+   "aliases": [
+    "arginine",
+    "L-아르기닌"
+   ]
+  },
+  {
+   "name": "BCAA",
+   "kind": "ingredient",
+   "aliases": [
+    "아미노산"
+   ]
+  },
+  {
+   "name": "단백질 보충제",
+   "kind": "ingredient",
+   "aliases": [
+    "프로틴",
+    "protein",
+    "유청단백"
+   ]
+  },
+  {
+   "name": "가르시니아",
+   "kind": "ingredient",
+   "aliases": [
+    "HCA",
+    "garcinia"
+   ]
+  },
+  {
+   "name": "녹차추출물",
+   "kind": "ingredient",
+   "aliases": [
+    "카테킨",
+    "green tea extract",
+    "EGCG"
+   ]
+  },
+  {
+   "name": "키토산",
+   "kind": "ingredient",
+   "aliases": [
+    "chitosan"
+   ]
+  },
+  {
+   "name": "CLA",
+   "kind": "ingredient",
+   "aliases": [
+    "공액리놀레산"
+   ]
+  },
+  {
+   "name": "난소화성 말토덱스트린",
+   "kind": "ingredient",
+   "aliases": [
+    "식이섬유"
+   ]
+  },
+  {
+   "name": "쏘팔메토",
+   "kind": "ingredient",
+   "aliases": [
+    "saw palmetto",
+    "옥타코사놀"
+   ]
+  },
+  {
+   "name": "크랜베리",
+   "kind": "ingredient",
+   "aliases": [
+    "cranberry"
+   ]
+  },
+  {
+   "name": "프로폴리스",
+   "kind": "ingredient",
+   "aliases": [
+    "propolis"
+   ]
+  },
+  {
+   "name": "스피루리나",
+   "kind": "ingredient",
+   "aliases": [
+    "spirulina"
+   ]
+  },
+  {
+   "name": "클로렐라",
+   "kind": "ingredient",
+   "aliases": [
+    "chlorella"
+   ]
+  },
+  {
+   "name": "감마리놀렌산",
+   "kind": "ingredient",
+   "aliases": [
+    "GLA",
+    "달맞이꽃종자유",
+    "보라지오일"
+   ]
+  },
+  {
+   "name": "은행잎추출물",
+   "kind": "ingredient",
+   "aliases": [
+    "징코",
+    "ginkgo"
+   ]
+  },
+  {
+   "name": "NAC",
+   "kind": "ingredient",
+   "aliases": [
+    "N-아세틸시스테인",
+    "n-acetyl cysteine"
+   ]
+  },
+  {
+   "name": "알파리포산",
+   "kind": "ingredient",
+   "aliases": [
+    "ALA",
+    "alpha lipoic acid"
+   ]
+  },
+  {
+   "name": "커큐민",
+   "kind": "ingredient",
+   "aliases": [
+    "강황",
+    "turmeric",
+    "curcumin"
+   ]
+  },
+  {
+   "name": "베르베린",
+   "kind": "ingredient",
+   "aliases": [
+    "berberine"
+   ]
+  },
+  {
+   "name": "이노시톨",
+   "kind": "ingredient",
+   "aliases": [
+    "inositol",
+    "미오이노시톨"
+   ]
+  },
+  {
+   "name": "철분+비타민C",
+   "kind": "ingredient",
+   "aliases": []
+  },
+  {
+   "name": "나우푸드 실리마린 밀크씨슬",
+   "kind": "product",
+   "brand": "NOW Foods",
+   "aliases": [
+    "now silymarin",
+    "나우 밀크씨슬",
+    "NOW Double Strength Silymarin Milk Thistle Extract 300 mg"
+   ],
+   "label": {
+    "servingSize": "1 Veg Capsule",
+    "servingCount": 1,
+    "ingredients": [
+     {
+      "name": "밀크씨슬 추출물",
+      "amount": 300,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "silymarin",
+      "name": "실리마린",
+      "amount": 240,
+      "unit": "mg"
+     },
+     {
+      "name": "민들레 뿌리",
+      "amount": 100,
+      "unit": "mg"
+     },
+     {
+      "name": "아티초크 잎",
+      "amount": 50,
+      "unit": "mg"
+     }
+    ],
+    "source": "https://api.ods.od.nih.gov/dsld/v8/label/245882",
+    "checkedAt": "2026-11-30"
+   }
+  },
+  {
+   "name": "나우푸드 비타민D3",
+   "kind": "product",
+   "brand": "NOW Foods",
+   "aliases": [
+    "now vitamin d3",
+    "NOW High Potency Vitamin D-3 2,000 IU"
+   ],
+   "label": {
+    "servingSize": "1 Softgel",
+    "servingCount": 1,
+    "ingredients": [
+     {
+      "nutrientId": "vitD",
+      "name": "비타민D",
+      "amount": 50,
+      "unit": "μg"
+     }
+    ],
+    "source": "https://api.ods.od.nih.gov/dsld/v8/label/204804",
+    "checkedAt": "2026-11-30"
+   }
+  },
+  {
+   "name": "나우푸드 마그네슘 시트레이트",
+   "kind": "product",
+   "brand": "NOW Foods",
+   "aliases": [
+    "now magnesium citrate",
+    "NOW Magnesium Citrate"
+   ],
+   "label": {
+    "servingSize": "3 Veg Capsules",
+    "servingCount": 3,
+    "ingredients": [
+     {
+      "nutrientId": "magnesium",
+      "name": "마그네슘",
+      "amount": 400,
+      "unit": "mg"
+     }
+    ],
+    "source": "https://api.ods.od.nih.gov/dsld/v8/label/244901",
+    "checkedAt": "2026-11-30"
+   }
+  },
+  {
+   "name": "나우푸드 울트라 오메가3",
+   "kind": "product",
+   "brand": "NOW Foods",
+   "aliases": [
+    "now ultra omega-3",
+    "나우 오메가3",
+    "NOW Ultra Omega-3"
+   ],
+   "label": {
+    "servingSize": "1 Softgel",
+    "servingCount": 1,
+    "ingredients": [
+     {
+      "nutrientId": "omega3",
+      "name": "오메가3 (EPA+DHA)",
+      "amount": 500,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "omega3",
+      "name": "오메가3 (EPA+DHA)",
+      "amount": 250,
+      "unit": "mg"
+     },
+     {
+      "name": "농축 어유",
+      "amount": 1000,
+      "unit": "mg"
+     }
+    ],
+    "source": "https://api.ods.od.nih.gov/dsld/v8/label/245083",
+    "checkedAt": "2026-11-30"
+   }
+  },
+  {
+   "name": "캘리포니아 골드 뉴트리션 오메가3 프리미엄 피쉬오일",
+   "kind": "product",
+   "brand": "California Gold Nutrition",
+   "aliases": [
+    "cgn omega-3",
+    "cgn 오메가3"
+   ]
+  },
+  {
+   "name": "캘리포니아 골드 뉴트리션 비타민C",
+   "kind": "product",
+   "brand": "California Gold Nutrition",
+   "aliases": [
+    "cgn vitamin c",
+    "cgn 비타민c"
+   ]
+  },
+  {
+   "name": "캘리포니아 골드 뉴트리션 비타민D3",
+   "kind": "product",
+   "brand": "California Gold Nutrition",
+   "aliases": [
+    "cgn vitamin d3"
+   ]
+  },
+  {
+   "name": "닥터스베스트 고흡수 마그네슘",
+   "kind": "product",
+   "brand": "Doctor's Best",
+   "aliases": [
+    "doctors best magnesium",
+    "닥터스 베스트 마그네슘",
+    "Doctor's Best High Absorption Magnesium 100 mg"
+   ],
+   "label": {
+    "servingSize": "2 Tablets",
+    "servingCount": 2,
+    "ingredients": [
+     {
+      "nutrientId": "magnesium",
+      "name": "마그네슘",
+      "amount": 200,
+      "unit": "mg"
+     }
+    ],
+    "source": "https://api.ods.od.nih.gov/dsld/v8/label/209375",
+    "checkedAt": "2026-11-30"
+   }
+  },
+  {
+   "name": "재로우 메틸 B-12",
+   "kind": "product",
+   "brand": "Jarrow Formulas",
+   "aliases": [
+    "jarrow methyl b12",
+    "재로우 b12",
+    "Jarrow Formulas Methyl B-12 1000 mcg"
+   ],
+   "label": {
+    "servingSize": "1 Lozenge",
+    "ingredients": [
+     {
+      "nutrientId": "vitB12",
+      "name": "비타민B12",
+      "amount": 1000,
+      "unit": "μg"
+     }
+    ],
+    "source": "https://api.ods.od.nih.gov/dsld/v8/label/211871",
+    "checkedAt": "2026-11-30"
+   }
+  },
+  {
+   "name": "재로우 도필러스 EPS",
+   "kind": "product",
+   "brand": "Jarrow Formulas",
+   "aliases": [
+    "jarrow dophilus",
+    "재로우 유산균",
+    "Jarrow Formulas Jarro-Dophilus EPS"
+   ],
+   "label": {
+    "servingSize": "1 Capsule",
+    "servingCount": 1,
+    "ingredients": [
+     {
+      "nutrientId": "probiotics",
+      "name": "프로바이오틱스",
+      "amount": 5,
+      "unit": "billion CFU"
+     }
+    ],
+    "source": "https://api.ods.od.nih.gov/dsld/v8/label/212261",
+    "checkedAt": "2026-11-30"
+   }
+  },
+  {
+   "name": "솔가 비타민D3 5000IU",
+   "kind": "product",
+   "brand": "Solgar",
+   "aliases": [
+    "solgar d3",
+    "Solgar Vitamin D3 5000 IU"
+   ],
+   "label": {
+    "servingSize": "1 Vegetable Capsule",
+    "servingCount": 1,
+    "ingredients": [
+     {
+      "nutrientId": "vitD",
+      "name": "비타민D",
+      "amount": 125,
+      "unit": "μg"
+     }
+    ],
+    "source": "https://api.ods.od.nih.gov/dsld/v8/label/241229",
+    "checkedAt": "2026-11-30"
+   }
+  },
+  {
+   "name": "노르딕 내추럴스 얼티메이트 오메가",
+   "kind": "product",
+   "brand": "Nordic Naturals",
+   "aliases": [
+    "nordic ultimate omega",
+    "노르딕 오메가",
+    "Nordic Naturals Ultimate Omega Lemon"
+   ],
+   "label": {
+    "servingSize": "2 Softgels",
+    "servingCount": 2,
+    "ingredients": [
+     {
+      "nutrientId": "omega3",
+      "name": "오메가3 (EPA+DHA)",
+      "amount": 650,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "omega3",
+      "name": "오메가3 (EPA+DHA)",
+      "amount": 450,
+      "unit": "mg"
+     }
+    ],
+    "source": "https://api.ods.od.nih.gov/dsld/v8/label/251566",
+    "checkedAt": "2026-11-30"
+   }
+  },
+  {
+   "name": "쏜 베이직 B 컴플렉스",
+   "kind": "product",
+   "brand": "Thorne",
+   "aliases": [
+    "thorne basic b",
+    "쏜 b컴플렉스",
+    "Thorne Basic B Complex"
+   ],
+   "label": {
+    "servingSize": "1 Capsule",
+    "servingCount": 1,
+    "ingredients": [
+     {
+      "nutrientId": "vitB1",
+      "name": "비타민B1",
+      "amount": 110,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "vitB2",
+      "name": "비타민B2",
+      "amount": 10,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "niacin",
+      "name": "나이아신",
+      "amount": 140,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "vitB6",
+      "name": "비타민B6",
+      "amount": 10,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "folate",
+      "name": "엽산",
+      "amount": 667,
+      "unit": "μg DFE"
+     },
+     {
+      "nutrientId": "vitB12",
+      "name": "비타민B12",
+      "amount": 400,
+      "unit": "μg"
+     },
+     {
+      "nutrientId": "biotin",
+      "name": "비오틴",
+      "amount": 400,
+      "unit": "μg"
+     },
+     {
+      "nutrientId": "pantothenic",
+      "name": "판토텐산",
+      "amount": 110,
+      "unit": "mg"
+     },
+     {
+      "name": "콜린",
+      "amount": 28,
+      "unit": "mg"
+     }
+    ],
+    "source": "https://api.ods.od.nih.gov/dsld/v8/label/245157",
+    "checkedAt": "2026-11-30"
+   }
+  },
+  {
+   "name": "라이프 익스텐션 투퍼데이 멀티비타민",
+   "kind": "product",
+   "brand": "Life Extension",
+   "aliases": [
+    "life extension two-per-day",
+    "라익 투퍼데이",
+    "Life Extension Two-Per-Day Tablets"
+   ],
+   "label": {
+    "servingSize": "2 Tablets",
+    "servingCount": 2,
+    "ingredients": [
+     {
+      "nutrientId": "vitA",
+      "name": "비타민A",
+      "amount": 1500,
+      "unit": "μg RAE"
+     },
+     {
+      "nutrientId": "vitC",
+      "name": "비타민C",
+      "amount": 500,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "vitD",
+      "name": "비타민D",
+      "amount": 50,
+      "unit": "μg"
+     },
+     {
+      "nutrientId": "vitE",
+      "name": "비타민E",
+      "amount": 67,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "vitB1",
+      "name": "비타민B1",
+      "amount": 75,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "vitB2",
+      "name": "비타민B2",
+      "amount": 50,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "niacin",
+      "name": "나이아신",
+      "amount": 50,
+      "unit": "mg NE"
+     },
+     {
+      "nutrientId": "vitB6",
+      "name": "비타민B6",
+      "amount": 75,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "folate",
+      "name": "엽산",
+      "amount": 400,
+      "unit": "μg DFE"
+     },
+     {
+      "nutrientId": "vitB12",
+      "name": "비타민B12",
+      "amount": 300,
+      "unit": "μg"
+     },
+     {
+      "nutrientId": "biotin",
+      "name": "비오틴",
+      "amount": 300,
+      "unit": "μg"
+     },
+     {
+      "nutrientId": "pantothenic",
+      "name": "판토텐산",
+      "amount": 50,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "iodine",
+      "name": "요오드",
+      "amount": 150,
+      "unit": "μg"
+     },
+     {
+      "nutrientId": "magnesium",
+      "name": "마그네슘",
+      "amount": 100,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "zinc",
+      "name": "아연",
+      "amount": 25,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "selenium",
+      "name": "셀레늄",
+      "amount": 200,
+      "unit": "μg"
+     },
+     {
+      "nutrientId": "manganese",
+      "name": "망간",
+      "amount": 2,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "chromium",
+      "name": "크롬",
+      "amount": 200,
+      "unit": "μg"
+     },
+     {
+      "name": "몰리브덴",
+      "amount": 100,
+      "unit": "μg"
+     },
+     {
+      "name": "이노시톨",
+      "amount": 50,
+      "unit": "mg"
+     },
+     {
+      "name": "알파리포산",
+      "amount": 25,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "lutein",
+      "name": "루테인",
+      "amount": 5,
+      "unit": "mg"
+     },
+     {
+      "name": "지아잔틴",
+      "amount": 155,
+      "unit": "μg"
+     },
+     {
+      "name": "아피제닌",
+      "amount": 5,
+      "unit": "mg"
+     },
+     {
+      "name": "붕소",
+      "amount": 3,
+      "unit": "mg"
+     },
+     {
+      "name": "라이코펜",
+      "amount": 1,
+      "unit": "mg"
+     }
+    ],
+    "source": "https://api.ods.od.nih.gov/dsld/v8/label/210872",
+    "checkedAt": "2026-11-30"
+   }
+  },
+  {
+   "name": "스포츠 리서치 비타민D3+K2",
+   "kind": "product",
+   "brand": "Sports Research",
+   "aliases": [
+    "sports research d3 k2",
+    "Sports Research Vitamin D3 + K2"
+   ],
+   "label": {
+    "servingSize": "1 Softgel",
+    "servingCount": 1,
+    "ingredients": [
+     {
+      "nutrientId": "vitD",
+      "name": "비타민D",
+      "amount": 125,
+      "unit": "μg"
+     },
+     {
+      "nutrientId": "vitK",
+      "name": "비타민K",
+      "amount": 100,
+      "unit": "μg"
+     }
+    ],
+    "source": "https://api.ods.od.nih.gov/dsld/v8/label/258785",
+    "checkedAt": "2026-11-30"
+   }
+  },
+  {
+   "name": "가든오브라이프 마이카인드 우먼 멀티",
+   "kind": "product",
+   "brand": "Garden of Life",
+   "aliases": [
+    "garden of life mykind",
+    "가오라 멀티",
+    "Garden of Life mykind Organics Women"
+   ],
+   "label": {
+    "servingSize": "1 Tablet",
+    "servingCount": 1,
+    "ingredients": [
+     {
+      "nutrientId": "vitA",
+      "name": "비타민A",
+      "amount": 900,
+      "unit": "μg RAE"
+     },
+     {
+      "nutrientId": "vitC",
+      "name": "비타민C",
+      "amount": 90,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "vitD",
+      "name": "비타민D",
+      "amount": 20,
+      "unit": "μg"
+     },
+     {
+      "nutrientId": "vitE",
+      "name": "비타민E",
+      "amount": 15,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "vitK",
+      "name": "비타민K",
+      "amount": 120,
+      "unit": "μg"
+     },
+     {
+      "nutrientId": "vitB1",
+      "name": "비타민B1",
+      "amount": 1.2,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "vitB2",
+      "name": "비타민B2",
+      "amount": 1.3,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "niacin",
+      "name": "나이아신",
+      "amount": 16,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "vitB6",
+      "name": "비타민B6",
+      "amount": 6.8,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "folate",
+      "name": "엽산",
+      "amount": 440,
+      "unit": "μg DFE"
+     },
+     {
+      "nutrientId": "vitB12",
+      "name": "비타민B12",
+      "amount": 4.8,
+      "unit": "μg"
+     },
+     {
+      "nutrientId": "biotin",
+      "name": "비오틴",
+      "amount": 150,
+      "unit": "μg"
+     },
+     {
+      "nutrientId": "pantothenic",
+      "name": "판토텐산",
+      "amount": 5,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "iron",
+      "name": "철",
+      "amount": 2.5,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "zinc",
+      "name": "아연",
+      "amount": 3.9,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "selenium",
+      "name": "셀레늄",
+      "amount": 55,
+      "unit": "μg"
+     },
+     {
+      "nutrientId": "manganese",
+      "name": "망간",
+      "amount": 0.8,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "chromium",
+      "name": "크롬",
+      "amount": 38.5,
+      "unit": "μg"
+     },
+     {
+      "name": "유기농 식품 혼합물",
+      "amount": 646,
+      "unit": "mg"
+     }
+    ],
+    "source": "https://api.ods.od.nih.gov/dsld/v8/label/233268",
+    "checkedAt": "2026-11-30"
+   }
+  },
+  {
+   "name": "21세기센트리 비타민C",
+   "kind": "product",
+   "brand": "21st Century",
+   "aliases": [
+    "21st century vitamin c",
+    "21st Century C 1000 mg"
+   ],
+   "label": {
+    "servingSize": "1 Tablet",
+    "servingCount": 1,
+    "ingredients": [
+     {
+      "nutrientId": "vitC",
+      "name": "비타민C",
+      "amount": 1000,
+      "unit": "mg"
+     }
+    ],
+    "source": "https://api.ods.od.nih.gov/dsld/v8/label/205582",
+    "checkedAt": "2026-11-30"
+   }
+  },
+  {
+   "name": "소스내추럴스 L-테아닌",
+   "kind": "product",
+   "brand": "Source Naturals",
+   "aliases": [
+    "source naturals theanine",
+    "Source Naturals L-Theanine 200 mg"
+   ],
+   "label": {
+    "servingSize": "1 Tablet",
+    "servingCount": 1,
+    "ingredients": [
+     {
+      "nutrientId": "calcium",
+      "name": "칼슘",
+      "amount": 76,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "theanine",
+      "name": "L-테아닌",
+      "amount": 200,
+      "unit": "mg"
+     }
+    ],
+    "source": "https://api.ods.od.nih.gov/dsld/v8/label/72568",
+    "checkedAt": "2026-11-30"
+   }
+  },
+  {
+   "name": "나우푸드 비타민C-1000",
+   "kind": "product",
+   "brand": "NOW Foods",
+   "aliases": [
+    "나우",
+    "NOW C-1000"
+   ],
+   "label": {
+    "servingSize": "1 Tablet",
+    "servingCount": 1,
+    "ingredients": [
+     {
+      "nutrientId": "vitC",
+      "name": "비타민C",
+      "amount": 1,
+      "unit": "g"
+     },
+     {
+      "name": "로즈힙 분말",
+      "amount": 25,
+      "unit": "mg"
+     }
+    ],
+    "source": "https://api.ods.od.nih.gov/dsld/v8/label/247030",
+    "checkedAt": "2026-11-30"
+   }
+  },
+  {
+   "name": "나우푸드 아연 피콜리네이트 50mg",
+   "kind": "product",
+   "brand": "NOW Foods",
+   "aliases": [
+    "나우",
+    "NOW Zinc Picolinate 50 mg"
+   ],
+   "label": {
+    "servingSize": "1 Veg Capsule",
+    "servingCount": 1,
+    "ingredients": [
+     {
+      "nutrientId": "zinc",
+      "name": "아연",
+      "amount": 50,
+      "unit": "mg"
+     }
+    ],
+    "source": "https://api.ods.od.nih.gov/dsld/v8/label/244940",
+    "checkedAt": "2026-11-30"
+   }
+  },
+  {
+   "name": "나우푸드 L-테아닌 200mg",
+   "kind": "product",
+   "brand": "NOW Foods",
+   "aliases": [
+    "나우",
+    "NOW Double Strength L-Theanine 200 mg"
+   ],
+   "label": {
+    "servingSize": "1 Veg Capsule",
+    "servingCount": 1,
+    "ingredients": [
+     {
+      "nutrientId": "theanine",
+      "name": "L-테아닌",
+      "amount": 200,
+      "unit": "mg"
+     },
+     {
+      "name": "이노시톨",
+      "amount": 100,
+      "unit": "mg"
+     }
+    ],
+    "source": "https://api.ods.od.nih.gov/dsld/v8/label/55130",
+    "checkedAt": "2026-11-30"
+   }
+  },
+  {
+   "name": "나우푸드 비오틴 5000mcg",
+   "kind": "product",
+   "brand": "NOW Foods",
+   "aliases": [
+    "나우",
+    "NOW Biotin 5,000 mcg"
+   ],
+   "label": {
+    "servingSize": "1 Veg Capsule",
+    "servingCount": 1,
+    "ingredients": [
+     {
+      "nutrientId": "biotin",
+      "name": "비오틴",
+      "amount": 5,
+      "unit": "mg"
+     }
+    ],
+    "source": "https://api.ods.od.nih.gov/dsld/v8/label/244458",
+    "checkedAt": "2026-11-30"
+   }
+  },
+  {
+   "name": "나우푸드 철분 18mg",
+   "kind": "product",
+   "brand": "NOW Foods",
+   "aliases": [
+    "나우",
+    "NOW Iron 18 mg"
+   ],
+   "label": {
+    "servingSize": "1 Veg Capsule",
+    "servingCount": 1,
+    "ingredients": [
+     {
+      "nutrientId": "iron",
+      "name": "철",
+      "amount": 18,
+      "unit": "mg"
+     }
+    ],
+    "source": "https://api.ods.od.nih.gov/dsld/v8/label/244923",
+    "checkedAt": "2026-11-30"
+   }
+  },
+  {
+   "name": "쏜 아연 피콜리네이트 30mg",
+   "kind": "product",
+   "brand": "Thorne",
+   "aliases": [
+    "쏜리서치",
+    "thorne",
+    "Thorne Zinc Picolinate 30 mg"
+   ],
+   "label": {
+    "servingSize": "1 Capsule",
+    "servingCount": 1,
+    "ingredients": [
+     {
+      "nutrientId": "zinc",
+      "name": "아연",
+      "amount": 30,
+      "unit": "mg"
+     }
+    ],
+    "source": "https://api.ods.od.nih.gov/dsld/v8/label/217379",
+    "checkedAt": "2026-11-30"
+   }
+  },
+  {
+   "name": "쏜 비타민D 5000",
+   "kind": "product",
+   "brand": "Thorne",
+   "aliases": [
+    "쏜리서치",
+    "thorne",
+    "Thorne D-5,000"
+   ],
+   "label": {
+    "servingSize": "1 Capsule",
+    "servingCount": 1,
+    "ingredients": [
+     {
+      "nutrientId": "vitD",
+      "name": "비타민D",
+      "amount": 125,
+      "unit": "μg"
+     }
+    ],
+    "source": "https://api.ods.od.nih.gov/dsld/v8/label/231509",
+    "checkedAt": "2026-11-30"
+   }
+  },
+  {
+   "name": "라이프 익스텐션 슈퍼 오메가3",
+   "kind": "product",
+   "brand": "Life Extension",
+   "aliases": [
+    "life extension",
+    "Life Extension Super Omega-3"
+   ],
+   "label": {
+    "servingSize": "4 Softgels",
+    "servingCount": 4,
+    "ingredients": [
+     {
+      "nutrientId": "omega3",
+      "name": "오메가3 (EPA+DHA)",
+      "amount": 700,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "omega3",
+      "name": "오메가3 (EPA+DHA)",
+      "amount": 500,
+      "unit": "mg"
+     },
+     {
+      "name": "올리브 추출물",
+      "amount": 300,
+      "unit": "mg"
+     },
+     {
+      "name": "폴리페놀",
+      "amount": 19.5,
+      "unit": "mg"
+     },
+     {
+      "name": "하이드록시티로솔·티로솔",
+      "amount": 5.2,
+      "unit": "mg"
+     },
+     {
+      "name": "버바스코사이드·올레유러핀",
+      "amount": 4.4,
+      "unit": "mg"
+     },
+     {
+      "name": "참깨 리그난 추출물",
+      "amount": 10,
+      "unit": "mg"
+     }
+    ],
+    "source": "https://api.ods.od.nih.gov/dsld/v8/label/232623",
+    "checkedAt": "2026-11-30"
+   }
+  },
+  {
+   "name": "스포츠리서치 트리플 스트렝스 오메가3",
+   "kind": "product",
+   "brand": "Sports Research",
+   "aliases": [
+    "sr",
+    "sports research",
+    "SR SportsResearch Triple Strength Omega-3"
+   ],
+   "label": {
+    "servingSize": "1 Liquid Softgel",
+    "ingredients": [
+     {
+      "nutrientId": "omega3",
+      "name": "오메가3 (EPA+DHA)",
+      "amount": 687,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "omega3",
+      "name": "오메가3 (EPA+DHA)",
+      "amount": 250,
+      "unit": "mg"
+     }
+    ],
+    "source": "https://api.ods.od.nih.gov/dsld/v8/label/240157",
+    "checkedAt": "2026-11-30"
+   }
+  },
+  {
+   "name": "닥터스베스트 코큐텐 100mg",
+   "kind": "product",
+   "brand": "Doctor's Best",
+   "aliases": [
+    "doctors best",
+    "닥베",
+    "Doctor's Best High Absorption CoQ10 with BioPerine 100 mg"
+   ],
+   "label": {
+    "servingSize": "1 Veggie Capsule",
+    "servingCount": 1,
+    "ingredients": [
+     {
+      "nutrientId": "coq10",
+      "name": "코엔자임Q10",
+      "amount": 100,
+      "unit": "mg"
+     },
+     {
+      "name": "후추 추출물",
+      "amount": 5,
+      "unit": "mg"
+     }
+    ],
+    "source": "https://api.ods.od.nih.gov/dsld/v8/label/209426",
+    "checkedAt": "2026-11-30"
+   }
+  },
+  {
+   "name": "재로우 유비퀴놀 100mg",
+   "kind": "product",
+   "brand": "Jarrow Formulas",
+   "aliases": [
+    "jarrow",
+    "Jarrow Formulas QH-absorb 100 mg"
+   ],
+   "label": {
+    "servingSize": "1 Softgel",
+    "servingCount": 1,
+    "ingredients": [
+     {
+      "nutrientId": "coq10",
+      "name": "코엔자임Q10",
+      "amount": 100,
+      "unit": "mg"
+     }
+    ],
+    "source": "https://api.ods.od.nih.gov/dsld/v8/label/243490",
+    "checkedAt": "2026-11-30"
+   }
+  },
+  {
+   "name": "닥터스베스트 루테인",
+   "kind": "product",
+   "brand": "Doctor's Best",
+   "aliases": [
+    "doctors best",
+    "닥베",
+    "Doctor's Best Lutein with FloraGLO Lutein 20 mg"
+   ],
+   "label": {
+    "servingSize": "1 Softgel",
+    "servingCount": 1,
+    "ingredients": [
+     {
+      "nutrientId": "lutein",
+      "name": "루테인",
+      "amount": 20,
+      "unit": "mg"
+     },
+     {
+      "name": "지아잔틴",
+      "amount": 1,
+      "unit": "mg"
+     }
+    ],
+    "source": "https://api.ods.od.nih.gov/dsld/v8/label/203067",
+    "checkedAt": "2026-11-30"
+   }
+  },
+  {
+   "name": "네이처메이드 비타민D3 2000IU",
+   "kind": "product",
+   "brand": "Nature Made",
+   "aliases": [
+    "nature made",
+    "Nature Made D3 50 mcg (2000 IU)"
+   ],
+   "label": {
+    "servingSize": "1 Softgel",
+    "servingCount": 1,
+    "ingredients": [
+     {
+      "nutrientId": "vitD",
+      "name": "비타민D",
+      "amount": 50,
+      "unit": "μg"
+     }
+    ],
+    "source": "https://api.ods.od.nih.gov/dsld/v8/label/180110",
+    "checkedAt": "2026-11-30"
+   }
+  },
+  {
+   "name": "네이처메이드 피쉬오일 1200mg",
+   "kind": "product",
+   "brand": "Nature Made",
+   "aliases": [
+    "nature made",
+    "Nature Made Fish Oil 1200 mg"
+   ],
+   "label": {
+    "servingSize": "2 Softgels",
+    "servingCount": 2,
+    "ingredients": [
+     {
+      "nutrientId": "omega3",
+      "name": "오메가3 (EPA+DHA)",
+      "amount": 360,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "omega3",
+      "name": "오메가3 (EPA+DHA)",
+      "amount": 240,
+      "unit": "mg"
+     }
+    ],
+    "source": "https://api.ods.od.nih.gov/dsld/v8/label/180309",
+    "checkedAt": "2026-11-30"
+   }
+  },
+  {
+   "name": "네이처메이드 멀티 포 힘",
+   "kind": "product",
+   "brand": "Nature Made",
+   "aliases": [
+    "nature made",
+    "Nature Made Multi For Him"
+   ],
+   "label": {
+    "servingSize": "1 Softgel",
+    "servingCount": 1,
+    "ingredients": [
+     {
+      "nutrientId": "vitA",
+      "name": "비타민A",
+      "amount": 2500,
+      "unit": "IU"
+     },
+     {
+      "nutrientId": "vitC",
+      "name": "비타민C",
+      "amount": 60,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "vitD",
+      "name": "비타민D",
+      "amount": 1000,
+      "unit": "IU"
+     },
+     {
+      "nutrientId": "vitE",
+      "name": "비타민E",
+      "amount": 50,
+      "unit": "IU"
+     },
+     {
+      "nutrientId": "vitK",
+      "name": "비타민K",
+      "amount": 40,
+      "unit": "μg"
+     },
+     {
+      "nutrientId": "vitB1",
+      "name": "비타민B1",
+      "amount": 1.5,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "vitB2",
+      "name": "비타민B2",
+      "amount": 1.7,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "niacin",
+      "name": "나이아신",
+      "amount": 20,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "vitB6",
+      "name": "비타민B6",
+      "amount": 4,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "folate",
+      "name": "엽산",
+      "amount": 400,
+      "unit": "μg"
+     },
+     {
+      "nutrientId": "vitB12",
+      "name": "비타민B12",
+      "amount": 18,
+      "unit": "μg"
+     },
+     {
+      "nutrientId": "biotin",
+      "name": "비오틴",
+      "amount": 30,
+      "unit": "μg"
+     },
+     {
+      "nutrientId": "pantothenic",
+      "name": "판토텐산",
+      "amount": 10,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "calcium",
+      "name": "칼슘",
+      "amount": 100,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "iodine",
+      "name": "요오드",
+      "amount": 150,
+      "unit": "μg"
+     },
+     {
+      "nutrientId": "magnesium",
+      "name": "마그네슘",
+      "amount": 40,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "zinc",
+      "name": "아연",
+      "amount": 15,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "selenium",
+      "name": "셀레늄",
+      "amount": 40,
+      "unit": "μg"
+     },
+     {
+      "nutrientId": "copper",
+      "name": "구리",
+      "amount": 2,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "manganese",
+      "name": "망간",
+      "amount": 4,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "chromium",
+      "name": "크롬",
+      "amount": 120,
+      "unit": "μg"
+     },
+     {
+      "name": "몰리브덴",
+      "amount": 45,
+      "unit": "μg"
+     }
+    ],
+    "source": "https://api.ods.od.nih.gov/dsld/v8/label/180184",
+    "checkedAt": "2026-11-30"
+   }
+  },
+  {
+   "name": "센트룸 어덜트 멀티비타민",
+   "kind": "product",
+   "brand": "Centrum",
+   "aliases": [
+    "centrum",
+    "Centrum Centrum Adults"
+   ],
+   "label": {
+    "servingSize": "1 Tablet",
+    "servingCount": 1,
+    "ingredients": [
+     {
+      "nutrientId": "vitA",
+      "name": "비타민A",
+      "amount": 1050,
+      "unit": "μg"
+     },
+     {
+      "nutrientId": "vitC",
+      "name": "비타민C",
+      "amount": 60,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "vitD",
+      "name": "비타민D",
+      "amount": 25,
+      "unit": "μg"
+     },
+     {
+      "nutrientId": "vitE",
+      "name": "비타민E",
+      "amount": 13.5,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "vitK",
+      "name": "비타민K",
+      "amount": 25,
+      "unit": "μg"
+     },
+     {
+      "nutrientId": "vitB1",
+      "name": "비타민B1",
+      "amount": 1.5,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "vitB2",
+      "name": "비타민B2",
+      "amount": 1.7,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "niacin",
+      "name": "나이아신",
+      "amount": 20,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "vitB6",
+      "name": "비타민B6",
+      "amount": 2,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "folate",
+      "name": "엽산",
+      "amount": 667,
+      "unit": "μg DFE"
+     },
+     {
+      "nutrientId": "vitB12",
+      "name": "비타민B12",
+      "amount": 6,
+      "unit": "μg"
+     },
+     {
+      "nutrientId": "biotin",
+      "name": "비오틴",
+      "amount": 30,
+      "unit": "μg"
+     },
+     {
+      "nutrientId": "pantothenic",
+      "name": "판토텐산",
+      "amount": 10,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "calcium",
+      "name": "칼슘",
+      "amount": 200,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "iron",
+      "name": "철",
+      "amount": 18,
+      "unit": "mg"
+     },
+     {
+      "name": "인",
+      "amount": 20,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "iodine",
+      "name": "요오드",
+      "amount": 150,
+      "unit": "μg"
+     },
+     {
+      "nutrientId": "magnesium",
+      "name": "마그네슘",
+      "amount": 50,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "zinc",
+      "name": "아연",
+      "amount": 11,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "selenium",
+      "name": "셀레늄",
+      "amount": 55,
+      "unit": "μg"
+     },
+     {
+      "nutrientId": "copper",
+      "name": "구리",
+      "amount": 0.5,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "manganese",
+      "name": "망간",
+      "amount": 2.3,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "chromium",
+      "name": "크롬",
+      "amount": 35,
+      "unit": "μg"
+     },
+     {
+      "name": "몰리브덴",
+      "amount": 45,
+      "unit": "μg"
+     },
+     {
+      "name": "염소",
+      "amount": 72,
+      "unit": "mg"
+     },
+     {
+      "name": "칼륨",
+      "amount": 80,
+      "unit": "mg"
+     }
+    ],
+    "source": "https://api.ods.od.nih.gov/dsld/v8/label/204720",
+    "checkedAt": "2026-11-30"
+   }
+  },
+  {
+   "name": "솔가 엽산 400mcg",
+   "kind": "product",
+   "brand": "Solgar",
+   "aliases": [
+    "solgar",
+    "Solgar Folate 666 Mcg DFE (Metafolin 400 MCG)"
+   ],
+   "label": {
+    "servingSize": "1 Tablet",
+    "servingCount": 1,
+    "ingredients": [
+     {
+      "nutrientId": "folate",
+      "name": "엽산",
+      "amount": 666,
+      "unit": "μg DFE"
+     }
+    ],
+    "source": "https://api.ods.od.nih.gov/dsld/v8/label/241078",
+    "checkedAt": "2026-11-30"
+   }
+  },
+  {
+   "name": "가든오브라이프 비타민코드 로우 D3",
+   "kind": "product",
+   "brand": "Garden of Life",
+   "aliases": [
+    "garden of life",
+    "Garden of Life Vitamin Code Raw D3 2,000 IU (50 mcg)"
+   ],
+   "label": {
+    "servingSize": "1 Capsule",
+    "servingCount": 1,
+    "ingredients": [
+     {
+      "nutrientId": "vitD",
+      "name": "비타민D",
+      "amount": 50,
+      "unit": "μg"
+     },
+     {
+      "name": "클로렐라",
+      "amount": 250,
+      "unit": "mg"
+     },
+     {
+      "name": "과일·채소 혼합 분말",
+      "amount": 110,
+      "unit": "mg"
+     },
+     {
+      "name": "유산균·효소 혼합물",
+      "amount": 60,
+      "unit": "mg"
+     }
+    ],
+    "source": "https://api.ods.od.nih.gov/dsld/v8/label/233698",
+    "checkedAt": "2026-11-30"
+   }
+  },
+  {
+   "name": "나우푸드 마그네슘 글리시네이트",
+   "kind": "product",
+   "brand": "NOW Foods",
+   "aliases": [
+    "나우",
+    "NOW Magnesium Glycinate"
+   ],
+   "label": {
+    "servingSize": "2 Tablets",
+    "servingCount": 2,
+    "ingredients": [
+     {
+      "nutrientId": "magnesium",
+      "name": "마그네슘",
+      "amount": 200,
+      "unit": "mg"
+     }
+    ],
+    "source": "https://api.ods.od.nih.gov/dsld/v8/label/245895",
+    "checkedAt": "2026-11-30"
+   }
+  },
+  {
+   "name": "닥터스베스트 비타민D3 5000IU",
+   "kind": "product",
+   "brand": "Doctor's Best",
+   "aliases": [
+    "doctors best",
+    "닥베",
+    "Doctor's Best Vitamin D3 5000 IU"
+   ],
+   "label": {
+    "servingSize": "1 Softgel",
+    "servingCount": 1,
+    "ingredients": [
+     {
+      "nutrientId": "vitD",
+      "name": "비타민D",
+      "amount": 125,
+      "unit": "μg"
+     }
+    ],
+    "source": "https://api.ods.od.nih.gov/dsld/v8/label/202979",
+    "checkedAt": "2026-11-30"
+   }
+  },
+  {
+   "name": "칼슘 마그네슘 아연 (나우푸드)",
+   "kind": "product",
+   "brand": "NOW Foods",
+   "aliases": [
+    "NOW Calcium & Magnesium Softgels"
+   ],
+   "label": {
+    "servingSize": "3 Softgels",
+    "servingCount": 3,
+    "ingredients": [
+     {
+      "nutrientId": "vitD",
+      "name": "비타민D",
+      "amount": 15,
+      "unit": "μg"
+     },
+     {
+      "nutrientId": "calcium",
+      "name": "칼슘",
+      "amount": 1,
+      "unit": "g"
+     },
+     {
+      "nutrientId": "magnesium",
+      "name": "마그네슘",
+      "amount": 500,
+      "unit": "mg"
+     },
+     {
+      "nutrientId": "zinc",
+      "name": "아연",
+      "amount": 10,
+      "unit": "mg"
+     }
+    ],
+    "source": "https://api.ods.od.nih.gov/dsld/v8/label/70407",
+    "checkedAt": "2026-11-30"
+   }
+  }
+ ]
+}
