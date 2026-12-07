@@ -12,12 +12,14 @@ import { t } from '../../lib/copy.ts';
 import { colors, options, slotLabel } from '../../lib/config.ts';
 import { isValidTime } from '../../lib/logic.ts';
 import type { SlotId } from '../../lib/types.ts';
+import { sendTest } from '../../lib/notifications.ts';
 
 export default function Settings() {
   const { data, update, resetAll } = useStore();
   const router = useRouter();
   const [drafts, setDrafts] = useState<Partial<Record<SlotId, string>>>({});
   const [message, setMessage] = useState('');
+  const [testMsg, setTestMsg] = useState('');
 
   const setReminder = (slot: SlotId, patch: { enabled?: boolean; time?: string }) =>
     update(d => ({ ...d, reminders: d.reminders.map(r => (r.slot === slot ? { ...r, ...patch } : r)) }), { reschedule: true });
@@ -67,6 +69,10 @@ export default function Settings() {
         <Label>{t('ui.settings.reminders')}</Label>
         <Note>{t('ui.settings.reminderHint')}</Note>
         {Platform.OS === 'web' && <Note>{t('ui.settings.reminderWebNote')}</Note>}
+        {Platform.OS !== 'web' && (
+          <Button kind="ghost" label={t('ui.settings.testNotification')} onPress={async () => setTestMsg(t(await sendTest() ? 'ui.settings.testSent' : 'ui.settings.testDenied'))} />
+        )}
+        {!!testMsg && <Note>{testMsg}</Note>}
         {data.reminders.map(r => (
           <View key={r.slot} style={s.row}>
             <Text style={s.rowLabel}>{slotLabel(r.slot)}</Text>

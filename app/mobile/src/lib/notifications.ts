@@ -10,6 +10,7 @@ const CHANNEL = 'intake-reminder';
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
+    shouldShowAlert: true, // 예전 버전 Expo Go 호환
     shouldShowBanner: true,
     shouldShowList: true,
     shouldPlaySound: true,
@@ -22,12 +23,12 @@ export async function ensurePermission(): Promise<boolean> {
   if (Platform.OS === 'android') {
     await Notifications.setNotificationChannelAsync(CHANNEL, {
       name: '섭취 알림',
-      importance: Notifications.AndroidImportance.DEFAULT,
+      importance: Notifications.AndroidImportance.HIGH, // 화면 위 배너로 뜨게
     });
   }
   const current = await Notifications.getPermissionsAsync();
   if (current.granted) return true;
-  const asked = await Notifications.requestPermissionsAsync();
+  const asked = await Notifications.requestPermissionsAsync({ ios: { allowAlert: true, allowSound: true, allowBadge: false } });
   return asked.granted;
 }
 
@@ -51,4 +52,14 @@ export async function reschedule(data: AppData): Promise<number> {
     });
   }
   return list.length;
+}
+
+/** 설정 화면의 '알림 시험'. 5초 뒤 한 번 울린다 (앱을 닫고 기다려도 된다). */
+export async function sendTest(): Promise<boolean> {
+  if (Platform.OS === 'web' || !(await ensurePermission())) return false;
+  await Notifications.scheduleNotificationAsync({
+    content: { title: t('ui.notification.title'), body: t('dew.reminder') },
+    trigger: { type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL, seconds: 5, channelId: CHANNEL },
+  });
+  return true;
 }
