@@ -38,7 +38,13 @@ export function LabelScan({ onParsed }: { onParsed: (r: ParsedLabel) => void }) 
       <TextInput
         style={s.input}
         value={text}
-        onChangeText={setText}
+        onChangeText={v => {
+          // 텍스트 스캔은 글자를 한꺼번에 넣으므로, 크게 늘면 바로 성분표로 바꾼다.
+          const jump = v.length - text.length > 20;
+          setText(v);
+          if (jump) apply(v);
+        }}
+        autoFocus
         multiline
         placeholder={t('ui.scan.placeholder')}
         placeholderTextColor={colors.textSub}
