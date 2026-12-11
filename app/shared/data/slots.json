@@ -1,0 +1,10 @@
+{
+  "$comment": "하루 5개 섭취 시간대 (기획서 §4-2(5)). defaultTime은 알림 기본 시각이며 사용자가 바꿀 수 있다.",
+  "slots": [
+    { "id": "wake",      "label": "기상 직후 · 공복", "defaultTime": "07:00" },
+    { "id": "breakfast", "label": "아침 식후",       "defaultTime": "08:30" },
+    { "id": "lunch",     "label": "점심 식후",       "defaultTime": "13:00" },
+    { "id": "dinner",    "label": "저녁 식후",       "defaultTime": "19:00" },
+    { "id": "bedtime",   "label": "취침 전",         "defaultTime": "22:30" }
+  ]
+}

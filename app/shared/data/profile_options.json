@@ -1,0 +1,24 @@
+{
+  "$comment": "기본 정보 선택지 (기획서 §25, §26-1). 생년월일은 받지 않는다.",
+  "sex": [
+    { "id": "female", "label": "여성" },
+    { "id": "male", "label": "남성" }
+  ],
+  "ageBand": [
+    { "id": "15-18", "label": "15~18세" },
+    { "id": "19-29", "label": "19~29세" },
+    { "id": "30-49", "label": "30~49세" },
+    { "id": "50-64", "label": "50~64세" },
+    { "id": "65-74", "label": "65~74세" },
+    { "id": "75+",   "label": "75세 이상" }
+  ],
+  "pregnancy": {
+    "askWhen": { "sex": "female", "ageBand": ["15-18", "19-29", "30-49", "50-64"] },
+    "options": [
+      { "id": "none", "label": "해당 없음" },
+      { "id": "preparing", "label": "임신 준비 중" },
+      { "id": "pregnant", "label": "임신 중" },
+      { "id": "breastfeeding", "label": "수유 중" }
+    ]
+  }
+}
