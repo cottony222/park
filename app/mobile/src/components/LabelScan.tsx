@@ -44,7 +44,6 @@ export function LabelScan({ onParsed }: { onParsed: (r: ParsedLabel) => void }) 
           setText(v);
           if (jump) apply(v);
         }}
-        autoFocus
         multiline
         placeholder={t('ui.scan.placeholder')}
         placeholderTextColor={colors.textSub}
